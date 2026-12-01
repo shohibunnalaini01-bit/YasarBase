@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174b3a">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <title>Dashboard — Pondok Pesantren Al Anwar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-page="dashboard" data-auth="protected" data-current-page="dashboard" data-app-root="./">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img class="sidebar-logo" src="assets/logo.png" alt="Logo Pondok Pesantren Al Anwar">
+          <div class="sidebar-brand-name"><strong>AL ANWAR</strong><span>Patereman · Modung · Bangkalan</span></div>
+          <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Tutup menu">×</button>
+        </div>
+        <nav class="side-navigation" aria-label="Navigasi dashboard">
+          <span class="nav-group-title">MENU UTAMA</span>
+          <a class="nav-link" data-nav="dashboard" href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a>
+          <span class="nav-group-title">MASTER</span>
+          <a class="nav-link" data-nav="santri" href="pages/santri.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.3 2.5-5 6-5s5.5 1.7 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 15c1.7.7 2.7 2.3 3 5"/></svg><span>Data Santri</span></a>
+          <a class="nav-link" data-nav="pengurus" href="pages/pengurus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg><span>Data Pengurus</span></a>
+          <span class="nav-group-title">KEPESANTRENAN</span>
+          <a class="nav-link" data-nav="kamar" href="pages/kamar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13"/><path d="M3 15h18M7 10h3v3H7zM3 20v2M21 20v2"/></svg><span>Data Kamar</span></a>
+          <a class="nav-link" data-nav="alquran" href="pages/alquran.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h8"/></svg><span>Al-Qur'an</span></a>
+          <span class="nav-group-title">SEKOLAH</span>
+          <a class="nav-link" data-nav="formal" href="pages/formal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6M3 21h18"/></svg><span>Sekolah Formal</span></a>
+          <a class="nav-link" data-nav="diniyah" href="pages/diniyah.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 17.5A2.5 2.5 0 0 1 5.5 15H20M8 7h8M8 11h8"/></svg><span>Sekolah Diniyah</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user"><span class="user-avatar">A</span><span class="sidebar-user-copy"><strong data-user-name>arfat</strong><small data-user-role>Administrator</small></span></div>
+          <button class="logout-button" type="button" data-logout><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Keluar</button>
+        </div>
+      </aside>
+      <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Tutup menu"></button>
+
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <div class="breadcrumb"><span>Al Anwar</span><span class="breadcrumb-separator">/</span><strong>Dashboard</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <span class="current-date" data-current-date></span><span class="academic-year">TA 1447–1448 H</span><button class="topbar-avatar" type="button" data-user-menu-toggle aria-expanded="false" aria-label="Buka menu akun">A</button>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <section class="page-heading">
+            <p class="eyebrow">STATISTIK PESANTREN</p>
+            <h1>Assalamu'alaikum, <span data-user-name>arfat</span></h1>
+            <p class="muted">Statistik pesantren dan lembaga pendidikan yang diperbarui langsung dari Supabase.</p>
+          </section>
+          <section class="content-card dashboard-announcements" aria-label="Papan Pengumuman dan Pengingat">
+            <div class="announcement-board-heading"><div><p class="eyebrow">INFORMASI INTERNAL</p><h2>Papan Pengumuman &amp; Pengingat</h2></div><span class="announcement-board-count" data-dashboard-announcement-count>—</span></div>
+            <div class="announcement-board-list" data-dashboard-announcements aria-live="polite"><p class="statistics-loading">Memuat pengumuman...</p></div>
+          </section>
+          <section class="summary-grid" aria-label="Ringkasan statistik pesantren">
+            <article class="summary-card summary-card-santri">
+              <span class="summary-watermark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3M16 5.5a3 3 0 0 1 0 5.8M17 15c2.4.8 3.8 2.5 4.2 5"/></svg></span>
+              <div class="summary-card-content">
+                <div class="summary-card-top"><span>Total Santri</span></div>
+                <strong data-counter="santri">—</strong>
+                <div class="summary-gender-breakdown" aria-label="Rincian santri berdasarkan jenis kelamin">
+                  <span class="gender-badge gender-banin"><strong data-counter="banin">—</strong><small>Banin (Putra)</small></span>
+                  <span class="gender-badge gender-banat"><strong data-counter="banat">—</strong><small>Banat (Putri)</small></span>
+                </div>
+                <a class="summary-card-link" href="pages/santri.html"><span>Lihat Detail</span><span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="summary-card summary-card-kamar">
+              <span class="summary-watermark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13M3 15h18M7 10h3v3H7zM3 20v2M21 20v2"/></svg></span>
+              <div class="summary-card-content">
+                <div class="summary-card-top"><span>Penghuni Kamar</span></div>
+                <strong data-counter="kamar">—</strong>
+                <small class="summary-description">Anggota kamar terdaftar</small>
+                <a class="summary-card-link" href="pages/kamar.html"><span>Lihat Detail</span><span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="summary-card summary-card-alquran">
+              <span class="summary-watermark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h8"/></svg></span>
+              <div class="summary-card-content">
+                <div class="summary-card-top"><span>Anggota Al-Qur'an</span></div>
+                <strong data-counter="alquran">—</strong>
+                <small class="summary-description">Anggota majlis terdaftar</small>
+                <a class="summary-card-link" href="pages/alquran.html"><span>Lihat Detail</span><span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </section>
+
+          <section class="institution-statistics-grid program-statistics-grid" aria-label="Jumlah murid per lembaga dan majlis">
+            <article class="content-card institution-statistics-panel formal-statistics-panel">
+              <div class="card-heading panel-color-heading"><div><p class="eyebrow">PENDIDIKAN</p><h2>Sekolah Formal</h2></div><span class="card-date">MURID AKTIF</span></div>
+              <div class="institution-list" data-institution-list="formal" aria-live="polite"><p class="statistics-loading">Memuat statistik lembaga...</p></div>
+            </article>
+            <article class="content-card institution-statistics-panel diniyah-statistics-panel">
+              <div class="card-heading panel-color-heading"><div><p class="eyebrow">PENDIDIKAN</p><h2>Sekolah Diniyah</h2></div><span class="card-date">MURID AKTIF</span></div>
+              <div class="institution-list" data-institution-list="diniyah" aria-live="polite"><p class="statistics-loading">Memuat statistik lembaga...</p></div>
+            </article>
+            <article class="content-card institution-statistics-panel alquran-statistics-panel">
+              <div class="quran-card-heading panel-color-heading">
+                <div><p class="eyebrow">KEPESANTRENAN</p><h2>Program Al-Qur'an</h2></div>
+                <div class="quran-muallim-summary" aria-label="Ringkasan muallim">
+                  <span>Total Muallim</span>
+                  <div class="quran-muallim-count-row">
+                    <strong data-quran-muallim-total>—</strong>
+                    <small>(<span data-quran-muallim-banin>—</span> Banin · <span data-quran-muallim-banat>—</span> Banat)</small>
+                  </div>
+                </div>
+              </div>
+              <div class="majlis-list" data-majlis-list aria-live="polite"><p class="statistics-loading">Memuat statistik majlis...</p></div>
+            </article>
+          </section>
+          <section class="institution-statistics-grid attendance-statistics" aria-label="Absensi hari ini per lembaga">
+            <article class="content-card institution-statistics-panel formal-statistics-panel">
+              <div class="card-heading panel-color-heading"><div><p class="eyebrow">ABSENSI HARI INI</p><h2>Sekolah Formal</h2></div><span class="card-date" data-attendance-date>HARI INI</span></div>
+              <div class="attendance-list" data-attendance-list="formal" aria-live="polite"><p class="statistics-loading">Memuat rekap absensi...</p></div>
+            </article>
+            <article class="content-card institution-statistics-panel diniyah-statistics-panel">
+              <div class="card-heading panel-color-heading"><div><p class="eyebrow">ABSENSI HARI INI</p><h2>Sekolah Diniyah</h2></div><span class="card-date" data-attendance-date>HARI INI</span></div>
+              <div class="attendance-list" data-attendance-list="diniyah" aria-live="polite"><p class="statistics-loading">Memuat rekap absensi...</p></div>
+            </article>
+          </section>
+          <footer class="dashboard-footer"><span>PONDOK PESANTREN AL ANWAR</span><span>Menuntut ilmu · Menjaga adab · Mengharap berkah</span></footer>
+        </main>
+      </div>
+    </div>
+    <div class="portal-gate portal-gate-open" id="portal-gate" aria-hidden="true" hidden>
+      <div class="portal-gate-door portal-gate-door-left"></div>
+      <div class="portal-gate-door portal-gate-door-right"></div>
+      <div class="portal-gate-center">
+        <img src="assets/logo.png" alt="">
+        <p class="portal-gate-name">PONDOK PESANTREN AL ANWAR</p>
+        <p class="portal-gate-message">Membuka Portal...</p>
+      </div>
+    </div>
+    <script src="js/toast.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/transition.js"></script>
+  </body>
+</html>

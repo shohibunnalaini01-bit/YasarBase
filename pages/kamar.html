@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#174b3a">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>Data Kamar — Pondok Pesantren Al Anwar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body data-page="kamar" data-auth="protected" data-current-page="kamar" data-app-root="../">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><img class="sidebar-logo" src="../assets/logo.png" alt="Logo Pondok Pesantren Al Anwar"><div class="sidebar-brand-name"><strong>AL ANWAR</strong><span>Patereman · Modung · Bangkalan</span></div><button class="sidebar-close" id="sidebar-close" type="button" aria-label="Tutup menu">×</button></div>
+        <nav class="side-navigation" aria-label="Navigasi dashboard">
+          <span class="nav-group-title">MENU UTAMA</span><a class="nav-link" data-nav="dashboard" href="../dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a>
+          <span class="nav-group-title">MASTER</span><a class="nav-link" data-nav="santri" href="santri.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.3 2.5-5 6-5s5.5 1.7 6 5"/></svg><span>Data Santri</span></a><a class="nav-link" data-nav="pengurus" href="pengurus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2M20 8v6M23 11h-6"/></svg><span>Data Pengurus</span></a>
+          <span class="nav-group-title">KEPESANTRENAN</span><a class="nav-link" data-nav="kamar" href="kamar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13M3 15h18M7 10h3v3H7z"/></svg><span>Data Kamar</span></a><a class="nav-link" data-nav="alquran" href="alquran.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>Al-Qur'an</span></a>
+          <span class="nav-group-title">SEKOLAH</span><a class="nav-link" data-nav="formal" href="formal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><span>Sekolah Formal</span></a><a class="nav-link" data-nav="diniyah" href="diniyah.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 1 3 17.5zM3 17.5A2.5 2.5 0 0 1 5.5 15H20"/></svg><span>Sekolah Diniyah</span></a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><span class="user-avatar">A</span><span class="sidebar-user-copy"><strong data-user-name>arfat</strong><small data-user-role>Administrator</small></span></div><button class="logout-button" type="button" data-logout><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Keluar</button></div>
+      </aside>
+      <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Tutup menu"></button>
+      <div class="main-area">
+        <header class="topbar"><div class="topbar-left"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="breadcrumb"><span>Al Anwar</span><span class="breadcrumb-separator">/</span><strong>Data Kamar</strong></div></div><div class="topbar-actions"><span class="current-date" data-current-date></span><span class="academic-year">TA 1447–1448 H</span><button class="topbar-avatar" type="button" data-user-menu-toggle aria-expanded="false" aria-label="Buka menu akun">A</button></div></header>
+        <main class="dashboard-content">
+          <section class="page-heading">
+            <p class="eyebrow">KEPESANTRENAN</p>
+            <h1>Data Kamar</h1>
+            <p class="muted">Kelola kamar asrama, ketua, dan daftar penghuni.</p>
+          </section>
+          <section class="content-card table-card kamar-card">
+            <div class="table-title">
+              <h2>Daftar Kamar Asrama</h2>
+              <p>Kelola kamar dan pantau jumlah penghuni berdasarkan data anggota.</p>
+            </div>
+            <div class="kamar-toolbar">
+              <div class="kamar-primary-actions">
+                <button class="button-primary" id="add-kamar-button" type="button"><span aria-hidden="true">＋</span>Tambah Kamar</button>
+                <button class="button-secondary" id="open-mutasi-button" type="button">Mutasi Kamar</button>
+              </div>
+              <label class="table-live-search kamar-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+                <input id="kamar-search" type="search" placeholder="Cari kamar, ketua, atau ID..." aria-label="Cari kamar">
+              </label>
+            </div>
+            <div class="table-scroll kamar-table-scroll">
+              <table class="kamar-table" aria-label="Daftar kamar asrama">
+                <thead>
+                  <tr>
+                    <th scope="col">ID Kamar</th>
+                    <th scope="col">Nama Kamar</th>
+                    <th scope="col">Ketua Kamar</th>
+                    <th scope="col">Jumlah Penghuni</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="kamar-table-body">
+                  <tr><td class="kamar-empty-state" colspan="5">Memuat data kamar...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <footer class="dashboard-footer"><span>PONDOK PESANTREN AL ANWAR</span><span>Menuntut ilmu · Menjaga adab · Mengharap berkah</span></footer>
+        </main>
+      </div>
+    </div>
+    <dialog class="record-dialog kamar-dialog" id="kamar-form-dialog" aria-labelledby="kamar-form-title">
+      <form id="kamar-form">
+        <input id="kamar-record-id" type="hidden">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">KEPESANTRENAN</p><h2 id="kamar-form-title">Tambah Kamar</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Tutup">×</button>
+        </div>
+        <div class="form-fields kamar-form-fields">
+          <label class="dialog-field" for="kode-kamar"><span>ID Kamar</span><input id="kode-kamar" name="kode_kamar" maxlength="40" placeholder="Contoh: KM-01" readonly required></label>
+          <label class="dialog-field" for="nama-kamar"><span>Nama Kamar</span><input id="nama-kamar" name="nama_kamar" maxlength="120" placeholder="Contoh: Al-Falah 01" required></label>
+        </div>
+        <p class="dialog-error" id="kamar-form-error" hidden></p>
+        <div class="dialog-actions"><button class="button-secondary" type="button" data-close-dialog>Batal</button><button class="button-primary" type="submit">Simpan Kamar</button></div>
+      </form>
+    </dialog>
+    <dialog class="record-dialog kamar-dialog" id="anggota-dialog" aria-labelledby="anggota-dialog-title">
+      <div class="kamar-dialog-content">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">DATA SANTRI</p><h2 id="anggota-dialog-title">Tambah Anggota</h2><p class="kamar-dialog-note" id="anggota-room-label"></p></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Tutup">×</button>
+        </div>
+        <label class="table-live-search kamar-modal-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+          <input id="anggota-search" type="search" placeholder="Cari ID atau nama santri..." aria-label="Cari santri untuk ditambahkan">
+        </label>
+        <div class="kamar-picker-results" id="anggota-results" role="listbox" aria-label="Santri yang belum memiliki kamar"></div>
+      </div>
+    </dialog>
+    <dialog class="record-dialog kamar-dialog" id="ketua-dialog" aria-labelledby="ketua-dialog-title">
+      <div class="kamar-dialog-content">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">DATA SANTRI</p><h2 id="ketua-dialog-title">Pilih Ketua Kamar</h2><p class="kamar-dialog-note" id="ketua-room-label"></p></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Tutup">×</button>
+        </div>
+        <div class="kamar-picker-results" id="ketua-results" role="listbox" aria-label="Anggota kamar yang dapat dipilih menjadi ketua"></div>
+      </div>
+    </dialog>
+    <dialog class="record-dialog kamar-dialog kamar-detail-dialog" id="kamar-detail-dialog" aria-labelledby="kamar-detail-title">
+      <div class="kamar-dialog-content">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">RINGKASAN KAMAR</p><h2 id="kamar-detail-title">Detail Kamar</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Tutup">×</button>
+        </div>
+        <dl class="kamar-detail-summary" id="kamar-detail-summary"></dl>
+        <div class="kamar-members-heading"><h3>Daftar Anggota</h3><span id="kamar-detail-member-count"></span></div>
+        <div class="kamar-detail-members" id="kamar-detail-members"></div>
+        <div class="dialog-actions"><button class="button-secondary" type="button" data-close-dialog>Tutup</button></div>
+      </div>
+    </dialog>
+    <dialog class="record-dialog kamar-dialog" id="mutasi-dialog" aria-labelledby="mutasi-dialog-title">
+      <div class="kamar-dialog-content">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">KEPESANTRENAN</p><h2 id="mutasi-dialog-title">Mutasi Kamar</h2><p class="kamar-dialog-note">Pilih santri yang sudah terdaftar di kamar.</p></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Tutup">×</button>
+        </div>
+        <label class="table-live-search kamar-modal-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+          <input id="mutasi-search" type="search" placeholder="Cari ID, nama santri, atau kamar..." aria-label="Cari santri yang akan dimutasi">
+        </label>
+        <div class="kamar-picker-results" id="mutasi-results" role="listbox" aria-label="Santri yang sudah memiliki kamar"></div>
+        <section class="mutasi-selection" id="mutasi-selection" hidden>
+          <div class="mutasi-student-summary" id="mutasi-student-summary"></div>
+          <label class="dialog-field" for="mutasi-destination"><span>Kamar tujuan</span><select id="mutasi-destination" required></select></label>
+          <p class="dialog-error" id="mutasi-error" hidden></p>
+          <div class="dialog-actions"><button class="button-primary" id="move-student-button" type="button" disabled>Pindahkan Santri</button></div>
+        </section>
+      </div>
+    </dialog>
+    <script src="../js/toast.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase-config.js"></script><script src="../js/auth.js"></script><script src="../js/code-generator.js"></script><script src="../js/kamar.js"></script><script src="../js/transition.js"></script>
+  </body>
+</html>

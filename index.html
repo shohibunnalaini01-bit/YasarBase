@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174b3a">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <title>Masuk — Pondok Pesantren Al Anwar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-page="login" data-auth="guest" data-app-root="./">
+    <main class="login-layout">
+      <div class="login-card">
+        <section class="brand-panel">
+          <div class="pondok-brand">
+            <img class="pondok-logo" src="assets/logo.png" alt="Logo Pondok Pesantren Al Anwar">
+            <div class="pondok-name">
+              <strong>PONDOK PESANTREN<br>AL ANWAR</strong>
+              <span>Patereman · Modung · Bangkalan</span>
+            </div>
+          </div>
+          <div class="brand-message">
+            <p class="eyebrow">PORTAL INFORMASI PESANTREN</p>
+            <h1>Selamat Datang<br>Kembali ke <em>Al Anwar</em></h1>
+            <p>Kelola informasi pendidikan dan kegiatan santri dalam satu portal Pondok Pesantren Al Anwar.</p>
+            <blockquote class="brand-quote">“Menuntut ilmu dengan adab, menebar manfaat dengan berkah.”</blockquote>
+          </div>
+          <p class="brand-footnote">Menuntut ilmu · Menjaga adab · Mengharap berkah</p>
+          <span class="ornament ornament-one" aria-hidden="true"></span>
+          <span class="ornament ornament-two" aria-hidden="true"></span>
+        </section>
+
+        <section class="form-panel">
+          <div class="form-content">
+            <img class="mobile-logo pondok-logo" src="assets/logo.png" alt="Logo Pondok Pesantren Al Anwar">
+            <p class="eyebrow">SELAMAT DATANG</p>
+            <h2>Masuk ke portal</h2>
+            <p class="muted">Silakan masuk menggunakan username dan password akun pesantren.</p>
+            <form id="login-form">
+              <label for="username">Username</label>
+              <input id="username" name="username" type="text" placeholder="Masukkan username" autocomplete="username" required>
+
+              <div class="label-row">
+                  <label for="password">Password</label>
+              </div>
+              <div class="password-field">
+                <input id="password" name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+                <button class="link-button" id="toggle-password" type="button" aria-label="Tampilkan password">Lihat</button>
+              </div>
+
+              <p class="error-message" id="login-error" role="alert" hidden></p>
+              <button class="primary-button" type="submit">Masuk <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="demo-hint">Gunakan username dan password yang terdaftar.</p>
+            <p class="form-footer">PONDOK PESANTREN AL ANWAR · PATEREMAN, MODUNG</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="portal-gate portal-gate-open" id="portal-gate" aria-hidden="true" hidden>
+      <div class="portal-gate-door portal-gate-door-left"></div>
+      <div class="portal-gate-door portal-gate-door-right"></div>
+      <div class="portal-gate-center">
+        <img src="assets/logo.png" alt="">
+        <p class="portal-gate-name">PONDOK PESANTREN AL ANWAR</p>
+        <p class="portal-gate-message">Membuka Portal...</p>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/transition.js"></script>
+  </body>
+</html>

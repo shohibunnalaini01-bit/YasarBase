@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174b3a">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>Sekolah Diniyah — Pondok Pesantren Al Anwar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body data-page="diniyah" data-auth="protected" data-current-page="diniyah" data-app-root="../">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img class="sidebar-logo" src="../assets/logo.png" alt="Logo Pondok Pesantren Al Anwar">
+          <div class="sidebar-brand-name"><strong>AL ANWAR</strong><span>Patereman · Modung · Bangkalan</span></div>
+          <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Tutup menu">×</button>
+        </div>
+        <nav class="side-navigation" aria-label="Navigasi dashboard">
+          <span class="nav-group-title">MENU UTAMA</span>
+          <a class="nav-link" data-nav="dashboard" href="../dashboard.html"><span>Dashboard</span></a>
+          <span class="nav-group-title">MASTER</span>
+          <a class="nav-link" data-nav="santri" href="santri.html"><span>Data Santri</span></a>
+          <a class="nav-link" data-nav="pengurus" href="pengurus.html"><span>Data Pengurus</span></a>
+          <span class="nav-group-title">KEPESANTRENAN</span>
+          <a class="nav-link" data-nav="kamar" href="kamar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13M3 15h18M7 10h3v3H7z"/></svg><span>Data Kamar</span></a>
+          <a class="nav-link" data-nav="alquran" href="alquran.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>Al-Qur'an</span></a>
+          <span class="nav-group-title">SEKOLAH</span>
+          <button class="nav-link formal-nav-parent" type="button" data-nav="diniyah" data-formal-root-toggle aria-expanded="true" aria-controls="formal-sidebar-menu"><span>Sekolah Diniyah</span><span class="formal-nav-chevron" aria-hidden="true">⌄</span></button>
+          <div class="formal-sidebar-menu" id="formal-sidebar-menu">
+            <div class="formal-nav-section" data-formal-section="pusat" hidden>
+              <button class="formal-nav-group" type="button" data-formal-group-toggle="pusat" aria-expanded="false">Pengaturan Pusat<span aria-hidden="true">⌄</span></button>
+              <div class="formal-nav-submenu" data-formal-group-content="pusat" hidden>
+                <button class="formal-nav-item" type="button" data-formal-view="lembaga">Lembaga &amp; Operator</button>
+              </div>
+            </div>
+            <div class="formal-nav-section" data-formal-section="master">
+              <button class="formal-nav-group" type="button" data-formal-group-toggle="master" aria-expanded="true">Master Akademik<span aria-hidden="true">⌄</span></button>
+              <div class="formal-nav-submenu" data-formal-group-content="master">
+                <button class="formal-nav-item" type="button" data-formal-view="jam">Jam Pelajaran</button>
+                <button class="formal-nav-item" type="button" data-formal-view="guru">Guru &amp; Mapel</button>
+                <button class="formal-nav-item nav-link-active" type="button" data-formal-view="rombel" aria-current="page">Rombel &amp; Siswa</button>
+                <button class="formal-nav-item" type="button" data-formal-view="kalender-libur">Kalender Libur &amp; Ujian</button>
+              </div>
+            </div>
+            <button class="formal-nav-item formal-nav-direct" type="button" data-formal-view="jadwal">Jadwal Pelajaran</button>
+            <div class="formal-nav-section" data-formal-section="absensi">
+              <button class="formal-nav-group" type="button" data-formal-group-toggle="absensi" aria-expanded="false">Absensi<span aria-hidden="true">⌄</span></button>
+              <div class="formal-nav-submenu" data-formal-group-content="absensi" hidden>
+                <button class="formal-nav-item" type="button" data-formal-view="absensi-siswa">Absensi Siswa</button>
+                <button class="formal-nav-item" type="button" data-formal-view="absensi-guru">Absensi Guru</button>
+              </div>
+            </div>
+            <button class="formal-nav-item formal-nav-direct" type="button" data-formal-view="nilai">Penilaian</button>
+          </div>
+          <a class="nav-link" data-nav="formal" href="formal.html"><span>Sekolah Formal</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user"><span class="user-avatar">A</span><span class="sidebar-user-copy"><strong data-user-name>Pengguna</strong><small data-user-role>Pengguna</small></span></div>
+          <button class="logout-button" type="button" data-logout>Keluar</button>
+        </div>
+      </aside>
+      <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Tutup menu"></button>
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-controls="sidebar">☰</button><div class="breadcrumb"><span>Al Anwar</span><span class="breadcrumb-separator">/</span><strong>Sekolah Diniyah</strong></div></div>
+          <div class="topbar-actions"><span class="current-date" data-current-date></span><span class="academic-year" id="active-academic-year">Tahun ajaran belum diatur</span><button class="topbar-avatar" type="button" data-user-menu-toggle aria-expanded="false" aria-label="Buka menu akun">A</button></div>
+        </header>
+        <main class="dashboard-content formal-page">
+          <section class="page-heading">
+            <p class="eyebrow">SEKOLAH</p>
+            <h1>Sekolah Diniyah</h1>
+            <p class="muted">Pengelolaan akademik diniyah multi-lembaga.</p>
+            <div class="formal-institution-bar">
+              <label for="institution-filter">Pilih Lembaga</label>
+              <select id="institution-filter"><option value="">Memuat lembaga...</option></select>
+              <strong id="active-institution-name">Pilih lembaga untuk memulai</strong>
+            </div>
+          </section>
+
+          <section class="formal-management content-card" id="management-panel" hidden>
+            <h2>Manajemen Lembaga &amp; Akun Operator</h2>
+            <section class="formal-subcard formal-year-settings">
+              <h3>Tahun Ajaran Aktif</h3>
+              <p class="muted">Tahun ajaran pusat digunakan otomatis saat membuat rombel.</p>
+              <form id="academic-year-form" class="formal-form">
+                <label>Tahun ajaran<input name="tahun_ajaran_aktif" placeholder="Contoh: 2026/2027" required></label>
+                <div class="formal-actions"><button class="button-primary" type="submit">Simpan tahun ajaran</button></div>
+              </form>
+            </section>
+            <div class="formal-management-grid">
+              <section class="formal-subcard">
+                <h3>Daftar Lembaga Diniyah</h3>
+                <form id="institution-form" class="formal-form">
+                  <input type="hidden" name="id">
+                  <label>Kode lembaga<input name="kode_lembaga" readonly required></label>
+                  <label>Nama lembaga<input name="nama_lembaga" required></label>
+                  <label>Jenjang<select name="jenjang" required><option value="">Pilih jenjang</option><option>Ibtidaiyah</option><option>Tsanawiyah</option><option>I'dadiyah</option></select></label>
+                  <label>Kepala sekolah<input name="kepala_sekolah"></label>
+                  <div class="formal-actions"><button class="button-primary" type="submit">Simpan lembaga</button><button class="button-secondary" type="reset">Batal</button></div>
+                </form>
+                <div class="table-scroll"><table><thead><tr><th>Kode</th><th>Nama lembaga</th><th>Jenjang</th><th>Kepala sekolah</th><th>Aksi</th></tr></thead><tbody id="institution-rows"></tbody></table></div>
+              </section>
+              <section class="formal-subcard">
+                <h3>Akun Operator Lembaga</h3>
+                <form id="operator-form" class="formal-form">
+                  <input type="hidden" name="id">
+                  <label>Nama<input name="nama" required></label>
+                  <label>Username<input name="username" autocomplete="off" required></label>
+                  <label>Lembaga<select name="diniyah_lembaga_id" required></select></label>
+                  <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Wajib saat tambah; kosongkan saat edit untuk mempertahankan"></label>
+                  <div class="formal-actions"><button class="button-primary" type="submit">Simpan operator</button><button class="button-secondary" type="reset">Batal</button></div>
+                </form>
+                <div class="table-scroll"><table><thead><tr><th>Nama</th><th>Username</th><th>Lembaga</th><th>Aksi</th></tr></thead><tbody id="operator-rows"></tbody></table></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="content-card" id="operations-panel">
+            <div id="formal-operation-content"><p class="muted">Pilih lembaga untuk menampilkan data akademik.</p></div>
+          </section>
+          <footer class="dashboard-footer"><span>PONDOK PESANTREN AL ANWAR</span><span>Menuntut ilmu · Menjaga adab · Mengharap berkah</span></footer>
+        </main>
+      </div>
+    </div>
+    <dialog class="record-dialog" id="add-student-dialog">
+      <form method="dialog" id="add-student-form">
+        <div class="dialog-heading"><div><p class="eyebrow">ROMBEL</p><h2>Tambah Siswa</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Tutup">×</button></div>
+        <p class="muted">Hanya menampilkan santri yang belum terdaftar pada lembaga diniyah mana pun.</p>
+        <div id="eligible-students" class="formal-check-list"></div>
+        <p class="dialog-error" id="student-dialog-error" hidden></p>
+        <div class="dialog-actions"><button class="button-secondary" type="button" data-close-dialog>Batal</button><button class="button-primary" id="save-students" type="button">Tambahkan pilihan</button></div>
+      </form>
+    </dialog>
+    <script src="../js/toast.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/code-generator.js"></script>
+    <script src="../js/diniyah.js"></script>
+    <script src="../js/transition.js"></script>
+  </body>
+</html>

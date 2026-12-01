@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#174b3a">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>Data Pengurus — Pondok Pesantren Al Anwar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body data-page="pengurus" data-auth="protected" data-current-page="pengurus" data-app-root="../">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><img class="sidebar-logo" src="../assets/logo.png" alt="Logo Pondok Pesantren Al Anwar"><div class="sidebar-brand-name"><strong>AL ANWAR</strong><span>Patereman · Modung · Bangkalan</span></div><button class="sidebar-close" id="sidebar-close" type="button" aria-label="Tutup menu">×</button></div>
+        <nav class="side-navigation" aria-label="Navigasi dashboard">
+          <span class="nav-group-title">MENU UTAMA</span><a class="nav-link" data-nav="dashboard" href="../dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a>
+          <span class="nav-group-title">MASTER</span><a class="nav-link" data-nav="santri" href="santri.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.3 2.5-5 6-5s5.5 1.7 6 5"/></svg><span>Data Santri</span></a><a class="nav-link" data-nav="pengurus" href="pengurus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2M20 8v6M23 11h-6"/></svg><span>Data Pengurus</span></a>
+          <span class="nav-group-title">KEPESANTRENAN</span><a class="nav-link" data-nav="kamar" href="kamar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13M3 15h18M7 10h3v3H7z"/></svg><span>Data Kamar</span></a><a class="nav-link" data-nav="alquran" href="alquran.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>Al-Qur'an</span></a>
+          <span class="nav-group-title">SEKOLAH</span><a class="nav-link" data-nav="formal" href="formal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><span>Sekolah Formal</span></a><a class="nav-link" data-nav="diniyah" href="diniyah.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 1 3 17.5zM3 17.5A2.5 2.5 0 0 1 5.5 15H20"/></svg><span>Sekolah Diniyah</span></a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><span class="user-avatar">A</span><span class="sidebar-user-copy"><strong data-user-name>arfat</strong><small data-user-role>Administrator</small></span></div><button class="logout-button" type="button" data-logout><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Keluar</button></div>
+      </aside>
+      <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Tutup menu"></button>
+      <div class="main-area">
+        <header class="topbar"><div class="topbar-left"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="breadcrumb"><span>Al Anwar</span><span class="breadcrumb-separator">/</span><strong>Data Pengurus</strong></div></div><div class="topbar-actions"><span class="current-date" data-current-date></span><span class="academic-year">TA 1447–1448 H</span><button class="topbar-avatar" type="button" data-user-menu-toggle aria-expanded="false" aria-label="Buka menu akun">A</button></div></header>
+        <main class="dashboard-content">
+          <section class="page-heading"><p class="eyebrow">MASTER</p><h1>Data Pengurus</h1><p class="muted">Susun struktur jabatan dan tetapkan pemangku dari data santri untuk kebutuhan SK pengurus.</p></section>
+          <div class="pengurus-toolbar">
+            <p class="muted">Atur jabatan, pemangku, dan tanggal surat keputusan.</p>
+            <button class="button-primary" id="manage-jabatan-button" type="button" hidden><span aria-hidden="true">＋</span>Kelola / Tambah Jabatan</button>
+          </div>
+          <section class="content-card table-card pengurus-card">
+            <div class="table-title"><h2>Struktur Jabatan &amp; Pemangku</h2><p>Klik kolom pemangku untuk mencari dan memilih santri terdaftar.</p></div>
+            <div class="pengurus-table-scroll">
+              <table class="pengurus-table" aria-label="Penetapan pemangku jabatan">
+                <thead><tr><th scope="col">JABATAN</th><th scope="col">PEMANGKU</th><th scope="col">TGL SK</th></tr></thead>
+                <tbody id="pengurus-table-body"><tr><td class="pengurus-empty-state" colspan="3">Memuat struktur jabatan...</td></tr></tbody>
+              </table>
+            </div>
+            <div class="pengurus-save-row"><span id="pengurus-save-status" role="status"></span><button class="button-primary" id="save-assignments-button" type="button" disabled>Simpan Perubahan</button></div>
+          </section>
+          <footer class="dashboard-footer"><span>PONDOK PESANTREN AL ANWAR</span><span>Menuntut ilmu · Menjaga adab · Mengharap berkah</span></footer>
+        </main>
+      </div>
+    </div>
+    <dialog class="record-dialog jabatan-dialog" id="jabatan-dialog" aria-labelledby="jabatan-dialog-title">
+      <div class="jabatan-dialog-content">
+        <div class="dialog-heading"><div><p class="eyebrow">PENGATURAN</p><h2 id="jabatan-dialog-title">Kelola Jabatan</h2></div><button class="dialog-close" id="close-jabatan-dialog" type="button" aria-label="Tutup">×</button></div>
+        <div class="jabatan-list" id="jabatan-list"></div>
+        <button class="button-primary" id="add-jabatan-button" type="button"><span aria-hidden="true">＋</span>Tambah Jabatan</button>
+        <form id="jabatan-form" hidden>
+          <input id="jabatan-record-id" type="hidden">
+          <div class="form-fields">
+            <label class="dialog-field" for="jabatan-kode"><span>Kode jabatan</span><input id="jabatan-kode" name="kode" maxlength="20" placeholder="Contoh: KP" required></label>
+            <label class="dialog-field" for="jabatan-nama"><span>Nama jabatan</span><input id="jabatan-nama" name="nama_jabatan" placeholder="Contoh: Ketua Pondok" required></label>
+            <label class="dialog-field" for="jabatan-urutan"><span>Urutan</span><input id="jabatan-urutan" name="urutan" type="number" min="1" step="1" required></label>
+          </div>
+          <p class="dialog-error" id="jabatan-form-error" hidden></p>
+          <div class="dialog-actions"><button class="button-secondary" id="cancel-jabatan-form" type="button">Batal</button><button class="button-primary" type="submit">Simpan Jabatan</button></div>
+        </form>
+      </div>
+    </dialog>
+    <dialog class="record-dialog santri-picker-dialog" id="santri-picker-dialog" aria-labelledby="santri-picker-title">
+      <div class="santri-picker-content">
+        <div class="dialog-heading"><div><p class="eyebrow">DATA SANTRI</p><h2 id="santri-picker-title">Pilih Santri</h2></div><button class="dialog-close" id="close-santri-picker" type="button" aria-label="Tutup">×</button></div>
+        <label class="table-live-search santri-picker-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="santri-search" type="search" placeholder="Cari nama atau ID santri" aria-label="Cari nama atau ID santri"></label>
+        <div class="santri-picker-results" id="santri-picker-results" role="listbox" aria-label="Hasil pencarian santri"></div>
+        <div class="dialog-actions"><button class="button-secondary" id="cancel-santri-picker" type="button">Tutup</button></div>
+      </div>
+    </dialog>
+    <script src="../js/toast.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase-config.js"></script><script src="../js/auth.js"></script><script src="../js/pengurus.js"></script><script src="../js/transition.js"></script>
+  </body>
+</html>

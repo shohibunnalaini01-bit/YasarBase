@@ -246,21 +246,7 @@
       localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ ...user, role }));
       sessionStorage.setItem(PORTAL_TRANSITION_KEY, "1");
       loginTransitionStarted = true;
-
-      const gate = document.querySelector("#portal-gate");
-      if (!gate) {
-        window.location.replace(getRoleHome(role));
-        return;
-      }
-
-      gate.hidden = false;
-      gate.setAttribute("aria-hidden", "false");
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => gate.classList.remove("portal-gate-open"));
-      });
-
-      const closeDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 260 : 1200;
-      window.setTimeout(() => window.location.replace(getRoleHome(role)), closeDuration);
+      window.location.replace(getRoleHome(role));
     } catch (error) {
       showLoginError(error.message || "Tidak dapat masuk. Periksa koneksi dan kredensial Anda.");
       submitButton.disabled = false;
@@ -388,27 +374,7 @@
 
     if (authPage === "protected" && sessionStorage.getItem(PORTAL_TRANSITION_KEY) === "1") {
       sessionStorage.removeItem(PORTAL_TRANSITION_KEY);
-      const gate = document.querySelector("#portal-gate");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const openDuration = reducedMotion ? 220 : 1050;
-
-      if (gate) {
-        gate.classList.remove("portal-gate-open");
-        gate.hidden = false;
-        gate.setAttribute("aria-hidden", "false");
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => gate.classList.add("portal-gate-open"));
-        });
-      }
-
-      window.setTimeout(() => {
-        if (gate) {
-          gate.hidden = true;
-          gate.classList.remove("portal-gate-open");
-          gate.setAttribute("aria-hidden", "true");
-        }
-        window.showToast?.("success", "Login Berhasil", `Selamat datang kembali, ${userName}.`);
-      }, openDuration);
+      window.showToast?.("success", "Login Berhasil", `Selamat datang kembali, ${userName}.`);
     }
 
     document.querySelectorAll("[data-logout]").forEach((button) => {

@@ -1,6 +1,11 @@
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let navigating = false;
+  const progress = document.createElement("div");
+  progress.className = "page-transition-progress";
+  progress.setAttribute("aria-hidden", "true");
+  progress.innerHTML = '<span class="page-transition-progress-bar"></span>';
+  document.body.append(progress);
 
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -24,6 +29,18 @@
     event.preventDefault();
     navigating = true;
     document.body.classList.add("page-leaving");
-    window.setTimeout(() => window.location.assign(destination.href), reducedMotion ? 0 : 200);
+    progress.classList.add("is-active");
+
+    if (reducedMotion) {
+      window.location.assign(destination.href);
+      return;
+    }
+
+    window.requestAnimationFrame(() => progress.classList.add("is-progressing"));
+    window.setTimeout(() => progress.classList.add("is-almost-complete"), 90);
+    window.setTimeout(() => {
+      progress.classList.add("is-complete");
+      window.setTimeout(() => window.location.assign(destination.href), 80);
+    }, 150);
   });
 })();

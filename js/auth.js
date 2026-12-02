@@ -391,6 +391,18 @@
       sideNavigation.append(settingsHeading, usersLink, announcementsLink);
     }
 
+    const navIconMarkup = Object.freeze({
+      dashboard: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+      santri: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.3 2.5-5 6-5s5.5 1.7 6 5M16 5.5a3 3 0 0 1 0 5.8M18 15c1.7.7 2.7 2.3 3 5"/></svg>',
+      pengurus: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2M20 8v6M23 11h-6"/></svg>',
+      kamar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13M3 15h18M7 10h3v3H7zM3 20v2M21 20v2"/></svg>',
+      alquran: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h8"/></svg>',
+      formal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6M3 21h18"/></svg>',
+      diniyah: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 1 3 17.5zM3 17.5A2.5 2.5 0 0 1 5.5 15H20M8 7h8M8 11h8"/></svg>',
+      perizinan: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H4V3h4Z"/><path d="M8 12h8M8 16h5M15 3v5h5"/></svg>',
+      users: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.6-3.3 2.8-5 7-5s6.4 1.7 7 5M19 4v4M17 6h4"/></svg>',
+      pengumuman: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V8a2 2 0 0 1 2-2h1l10-3v17L7 17H6a2 2 0 0 1-2-2v-2Z"/><path d="M7 17l2 5h4l-2-6M18 9a4 4 0 0 1 0 4"/></svg>',
+    });
     document.querySelectorAll("[data-nav]").forEach((link) => {
       const isAllowed = (ROLE_MENU_ACCESS[role] || ["dashboard"]).includes(link.dataset.nav);
       link.hidden = !isAllowed;
@@ -398,6 +410,12 @@
       link.classList.toggle("nav-link-active", isCurrent);
       if (isCurrent) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
+      const label = link.querySelector(":scope > span:not(.formal-nav-chevron)")?.textContent.trim() || link.textContent.trim();
+      link.dataset.sidebarTooltip = label;
+      link.removeAttribute("title");
+      if (!link.querySelector(":scope > svg") && navIconMarkup[link.dataset.nav]) {
+        link.insertAdjacentHTML("afterbegin", navIconMarkup[link.dataset.nav]);
+      }
     });
     sideNavigation?.querySelectorAll(".nav-group-title").forEach((heading) => {
       let next = heading.nextElementSibling;
@@ -407,6 +425,44 @@
         next = next.nextElementSibling;
       }
       heading.hidden = !hasVisibleLink;
+    });
+    sideNavigation?.querySelectorAll(".formal-nav-item, .formal-nav-group").forEach((item) => {
+      item.dataset.sidebarTooltip = item.textContent.trim();
+      item.removeAttribute("title");
+    });
+    sideNavigation?.querySelectorAll(".nav-group-title").forEach((heading, index) => {
+      const section = document.createElement("section");
+      section.className = "nav-section";
+      section.hidden = heading.hidden;
+
+      const toggle = document.createElement("button");
+      toggle.className = "nav-group-toggle";
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "true");
+      const label = document.createElement("span");
+      label.className = "nav-group-label";
+      label.textContent = heading.textContent;
+      toggle.append(label);
+      toggle.dataset.sidebarTooltip = label.textContent;
+
+      const content = document.createElement("div");
+      content.className = "nav-group-content";
+      content.id = `sidebar-nav-group-${index}`;
+      toggle.setAttribute("aria-controls", content.id);
+      let next = heading.nextElementSibling;
+      while (next && !next.classList.contains("nav-group-title")) {
+        const current = next;
+        next = next.nextElementSibling;
+        content.append(current);
+      }
+      section.append(toggle, content);
+      heading.replaceWith(section);
+
+      toggle.addEventListener("click", () => {
+        const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!isExpanded));
+        content.hidden = isExpanded;
+      });
     });
 
     loadReminderModals(role);
@@ -430,19 +486,80 @@
       });
     });
 
+    document.querySelectorAll(".sidebar .logout-button").forEach((button) => {
+      if (!button.querySelector("svg")) {
+        button.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>');
+      }
+      [...button.childNodes].forEach((child) => {
+        if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim()) return;
+        const label = document.createElement("span");
+        label.className = "logout-label";
+        label.textContent = child.textContent.trim();
+        child.replaceWith(label);
+      });
+    });
+
     const sidebar = document.querySelector("#sidebar");
     const overlay = document.querySelector("#sidebar-overlay");
+    const menuToggle = document.querySelector("#menu-toggle");
+    const isMobileSidebar = () => window.matchMedia("(max-width: 900px)").matches;
+    if (!isMobileSidebar() && localStorage.getItem("al-anwar-sidebar-collapsed") === "true") {
+      document.body.classList.add("sidebar-collapsed");
+    }
+
+    const updateSidebarToggle = () => {
+      const drawerOpen = Boolean(sidebar?.classList.contains("sidebar-open"));
+      const isMobile = isMobileSidebar();
+      const isExpanded = isMobile ? drawerOpen : !document.body.classList.contains("sidebar-collapsed");
+      const label = isMobile
+        ? (isExpanded ? "Tutup menu" : "Buka menu")
+        : (isExpanded ? "Ciutkan sidebar" : "Perluas sidebar");
+      menuToggle?.setAttribute("aria-label", label);
+      menuToggle?.setAttribute("title", label);
+      menuToggle?.setAttribute("aria-expanded", String(isExpanded));
+      const showSidebarTooltips = !isMobile && document.body.classList.contains("sidebar-collapsed");
+      sideNavigation?.querySelectorAll("[data-sidebar-tooltip]").forEach((item) => {
+        if (showSidebarTooltips) item.title = item.dataset.sidebarTooltip;
+        else item.removeAttribute("title");
+      });
+    };
     const closeMenu = () => {
       sidebar?.classList.remove("sidebar-open");
       overlay?.classList.remove("overlay-visible");
+      menuToggle?.setAttribute("aria-expanded", "false");
+      updateSidebarToggle();
     };
 
-    document.querySelector("#menu-toggle")?.addEventListener("click", () => {
+    menuToggle?.addEventListener("click", () => {
+      if (!isMobileSidebar()) {
+        document.body.classList.toggle("sidebar-collapsed");
+        localStorage.setItem("al-anwar-sidebar-collapsed", String(document.body.classList.contains("sidebar-collapsed")));
+        updateSidebarToggle();
+        return;
+      }
+      if (sidebar?.classList.contains("sidebar-open")) {
+        closeMenu();
+        return;
+      }
       sidebar?.classList.add("sidebar-open");
       overlay?.classList.add("overlay-visible");
+      menuToggle.setAttribute("aria-expanded", "true");
+      updateSidebarToggle();
     });
     document.querySelector("#sidebar-close")?.addEventListener("click", closeMenu);
     overlay?.addEventListener("click", closeMenu);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && sidebar?.classList.contains("sidebar-open")) {
+        closeMenu();
+        menuToggle?.focus();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (!isMobileSidebar()) closeMenu();
+      document.body.classList.toggle("sidebar-collapsed", !isMobileSidebar() && localStorage.getItem("al-anwar-sidebar-collapsed") === "true");
+      updateSidebarToggle();
+    });
+    updateSidebarToggle();
   }
 
   initialize().catch((error) => {

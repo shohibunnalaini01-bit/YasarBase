@@ -17,6 +17,9 @@
     diniyah: { institutions: "diniyah_lembaga", students: "diniyah_siswa", attendance: "diniyah_absensi_siswa" },
   };
   const numberFormat = new Intl.NumberFormat("id-ID");
+  const CHART_PALETTE = ["#2563eb", "#16a34a", "#7c3aed", "#f59e0b", "#ec4899", "#06b6d4", "#ef4444", "#8b5cf6"];
+  let distributionChart = null;
+  let comparisonChart = null;
   let refreshPromise = null;
   let refreshQueued = false;
   let lastRefreshError = "";
@@ -47,10 +50,72 @@
     }
   }
 
-  async function loadCount(table) {
-    const { count, error } = await supabase.from(table).select("*", { count: "exact", head: true });
-    if (error) throw error;
-    return count ?? 0;
+  function indexStudentsById(students) {
+    const index = new Map();
+    students.forEach((student) => {
+      [student.id, student.id_santri].forEach((identifier) => {
+        if (identifier !== null && identifier !== undefined && String(identifier).trim()) {
+          index.set(String(identifier), student);
+        }
+      });
+    });
+    return index;
+  }
+
+  function studentProfilesForIds(identifiers, studentsById) {
+    return identifiers
+      .map((identifier) => studentsById.get(String(identifier)))
+      .filter(Boolean)
+      .map((student) => ({ name: student.nama || "", gender: student.gender || "" }));
+  }
+
+  function renderAvatarStack(profiles, total, label) {
+    const uniqueProfiles = [...new Map(profiles
+      .filter((profile) => String(profile.name || "").trim())
+      .map((profile) => [String(profile.name).trim().toLocaleLowerCase("id"), profile])).values()];
+    const visibleProfiles = uniqueProfiles.slice(0, 4);
+    const remaining = Math.max(total - visibleProfiles.length, 0);
+    const avatarMarkup = visibleProfiles.map((profile) => {
+      const name = String(profile.name).trim();
+      const initials = name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toLocaleUpperCase("id");
+      return `<span class="avatar-initial" title="${escapeHtml(name)}" aria-hidden="true">${escapeHtml(initials)}</span>`;
+    }).join("");
+    const moreMarkup = remaining
+      ? `<span class="avatar-extra" aria-hidden="true">+${numberFormat.format(remaining)}</span>`
+      : "";
+    const description = total
+      ? `${numberFormat.format(total)} ${label}${remaining ? `, ${numberFormat.format(remaining)} lainnya` : ""}`
+      : `Belum ada ${label}`;
+    return `<div class="avatar-stack" role="img" aria-label="${escapeHtml(description)}">${avatarMarkup}${moreMarkup}</div><span class="avatar-caption">${escapeHtml(label)}</span>`;
+  }
+
+  function genderSegments(profiles, total) {
+    const banin = profiles.filter((profile) => String(profile.gender || "").trim().toLocaleLowerCase("id") === "putra").length;
+    const banat = profiles.filter((profile) => String(profile.gender || "").trim().toLocaleLowerCase("id") === "putri").length;
+    return [
+      { label: "Banin", value: banin },
+      { label: "Banat", value: banat },
+      { label: "Lainnya", value: Math.max(total - banin - banat, 0) },
+    ];
+  }
+
+  function renderSummaryDetails(key, profiles, total, avatarLabel) {
+    const metrics = document.querySelector(`[data-summary-metrics="${key}"]`);
+    const segmentedBar = document.querySelector(`[data-summary-segments="${key}"]`);
+    const avatarRow = document.querySelector(`[data-summary-avatars="${key}"]`);
+    const segments = genderSegments(profiles, total);
+    metrics.innerHTML = segments.map((segment) => {
+      const percentage = total ? Math.round((segment.value / total) * 100) : 0;
+      return `<span class="summary-progress-metric"><strong>${percentage}%</strong><small>${escapeHtml(segment.label)}</small><b>${numberFormat.format(segment.value)}</b></span>`;
+    }).join("");
+    segmentedBar.innerHTML = segments.map((segment) => {
+      const percentage = total ? (segment.value / total) * 100 : 0;
+      return `<span class="summary-segment summary-segment-${segment.label.toLocaleLowerCase("id")}" style="width:${percentage}%" title="${escapeHtml(segment.label)}: ${numberFormat.format(segment.value)}"></span>`;
+    }).join("");
+    segmentedBar.setAttribute("aria-label", segments
+      .map((segment) => `${segment.label}: ${numberFormat.format(segment.value)}`)
+      .join(", "));
+    avatarRow.innerHTML = renderAvatarStack(profiles, total, avatarLabel);
   }
 
   async function loadSchoolStatistics(type, date, santriRowsPromise) {
@@ -66,6 +131,7 @@
     const activeSantriIds = new Set(santriRows
       .filter((student) => String(student.status || "").trim().toLocaleLowerCase("id") === "aktif")
       .map((student) => String(student.id_santri)));
+    const studentsById = indexStudentsById(santriRows);
     const studentsByInstitution = new Map();
     memberships.forEach((membership) => {
       const studentId = String(membership.santri_id || "");
@@ -89,6 +155,7 @@
     return institutions.map((institution) => ({
       ...institution,
       studentCount: studentsByInstitution.get(String(institution.id))?.size || 0,
+      members: studentProfilesForIds(studentsByInstitution.get(String(institution.id)) || [], studentsById),
       attendance: attendanceByInstitution.get(String(institution.id))
         || Object.fromEntries(STATUS_LABELS.map((label) => [label, 0])),
     }));
@@ -105,13 +172,7 @@
       const majlisId = String(member.majlis_id);
       memberCounts.set(majlisId, (memberCounts.get(majlisId) || 0) + 1);
     });
-    const studentsById = new Map();
-    santriRows.forEach((student) => {
-      if (student.id !== null && student.id !== undefined) studentsById.set(String(student.id), student);
-      if (student.id_santri !== null && student.id_santri !== undefined) {
-        studentsById.set(String(student.id_santri), student);
-      }
-    });
+    const studentsById = indexStudentsById(santriRows);
     const assignedMajlis = majlis.filter((item) => item.muallim_santri_id !== null
       && item.muallim_santri_id !== undefined
       && String(item.muallim_santri_id).trim() !== "");
@@ -124,12 +185,21 @@
       return counts;
     }, { banin: 0, banat: 0 });
 
+    const membersByMajlis = new Map();
+    members.forEach((member) => {
+      const majlisId = String(member.majlis_id);
+      if (!membersByMajlis.has(majlisId)) membersByMajlis.set(majlisId, []);
+      membersByMajlis.get(majlisId).push(member.santri_id);
+    });
+
     return {
       totalMembers: members.length,
+      memberProfiles: studentProfilesForIds(members.map((member) => member.santri_id), studentsById),
       majlis: majlis
         .map((item) => ({
           ...item,
           memberCount: memberCounts.get(String(item.id)) || 0,
+          members: studentProfilesForIds(membersByMajlis.get(String(item.id)) || [], studentsById),
         }))
         .sort((first, second) => String(first.nama_majlis || "").localeCompare(String(second.nama_majlis || ""), "id")),
       muallim: {
@@ -148,7 +218,6 @@
     const maximum = Math.max(...institutions.map((institution) => institution.studentCount), 0);
     container.innerHTML = institutions.map((institution) => {
       const count = institution.studentCount;
-      const progress = maximum ? Math.round((count / maximum) * 100) : 0;
       const attendance = institution.attendance || {};
       const attendanceTotal = STATUS_LABELS.reduce((sum, label) => sum + (attendance[label] || 0), 0);
       const attendanceRate = attendanceTotal
@@ -156,16 +225,21 @@
         : null;
       const name = escapeHtml(institution.nama_lembaga || "Lembaga tanpa nama");
       const level = escapeHtml(institution.jenjang || "Jenjang belum diatur");
-      const attendanceText = attendanceRate === null
-        ? "Belum ada absensi hari ini"
-        : `${attendanceRate}% hadir hari ini`;
+      const progress = attendanceRate === null
+        ? (maximum ? Math.round((count / maximum) * 100) : 0)
+        : attendanceRate;
+      const progressLabel = attendanceRate === null ? "Jumlah murid relatif" : "Kehadiran hari ini";
+      const progressText = attendanceRate === null ? `${progress}%` : `${progress}% hadir`;
       return `<article class="institution-stat-row">
-        <div class="institution-stat-row-top">
-          <div class="institution-stat-card-heading"><span class="institution-stat-icon" aria-hidden="true">${type === "formal" ? "F" : "D"}</span><span class="institution-stat-meta"><strong>${name}</strong><small>${level}</small></span></div>
+        <div class="institution-stat-row-main">
+          <div class="institution-stat-card-heading"><span class="institution-stat-icon" aria-hidden="true">${type === "formal" ? "F" : "D"}</span><span class="institution-stat-meta"><small>${level}</small><strong>${name}</strong></span></div>
           <div class="institution-stat-count"><strong>${numberFormat.format(count)}</strong><span>murid aktif</span></div>
         </div>
-        <div class="student-progress" role="progressbar" aria-label="Jumlah murid ${name}" aria-valuemin="0" aria-valuemax="${Math.max(maximum, 1)}" aria-valuenow="${count}"><span style="width:${progress}%"></span></div>
-        <div class="institution-attendance-indicator${attendanceRate === null ? " is-empty" : ""}"><span aria-hidden="true"></span>${attendanceText}</div>
+        <div class="program-card-footer">
+          <div class="program-card-progress-heading"><span>${progressLabel}</span><strong>${progressText}</strong></div>
+          <div class="student-progress" role="progressbar" aria-label="${progressLabel} ${name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div>
+          <div class="institution-avatar-row">${renderAvatarStack(institution.members || [], count, "santri")}</div>
+        </div>
       </article>`;
     }).join("");
   }
@@ -181,12 +255,15 @@
       const name = escapeHtml(item.nama_majlis || "Majlis tanpa nama");
       const progress = maximum ? Math.round((item.memberCount / maximum) * 100) : 0;
       return `<article class="institution-stat-row">
-        <div class="institution-stat-row-top">
-          <div class="institution-stat-card-heading"><span class="institution-stat-icon" aria-hidden="true">Q</span><span class="institution-stat-meta"><strong>${name}</strong><small>Majlis Al-Qur'an</small></span></div>
+        <div class="institution-stat-row-main">
+          <div class="institution-stat-card-heading"><span class="institution-stat-icon" aria-hidden="true">Q</span><span class="institution-stat-meta"><small>Majlis Al-Qur'an</small><strong>${name}</strong></span></div>
           <div class="institution-stat-count"><strong>${numberFormat.format(item.memberCount)}</strong><span>anggota</span></div>
         </div>
-        <div class="student-progress" role="progressbar" aria-label="Jumlah anggota ${name}" aria-valuemin="0" aria-valuemax="${Math.max(maximum, 1)}" aria-valuenow="${item.memberCount}"><span style="width:${progress}%"></span></div>
-        <div class="institution-attendance-indicator is-untracked"><span aria-hidden="true"></span>Absensi harian tidak tersedia</div>
+        <div class="program-card-footer">
+          <div class="program-card-progress-heading"><span>Jumlah anggota relatif</span><strong>${progress}%</strong></div>
+          <div class="student-progress" role="progressbar" aria-label="Jumlah anggota ${name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div>
+          <div class="institution-avatar-row">${renderAvatarStack(item.members || [], item.memberCount, "santri")}</div>
+        </div>
       </article>`;
     }).join("");
   }
@@ -212,7 +289,132 @@
     }).join("");
   }
 
-  function renderStatistics(counts, formal, diniyah, alquran, date) {
+  const centerTextPlugin = {
+    id: "centerText",
+    afterDraw(chart, _args, options) {
+      if (!options || !options.text) return;
+      const { ctx, chartArea } = chart;
+      if (!chartArea) return;
+      const centerX = (chartArea.left + chartArea.right) / 2;
+      const centerY = (chartArea.top + chartArea.bottom) / 2;
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = options.color || "#18323c";
+      ctx.font = `800 ${options.size || 30}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(options.text, centerX, centerY - (options.subtext ? 10 : 0));
+      if (options.subtext) {
+        ctx.fillStyle = options.subColor || "#64748b";
+        ctx.font = `600 ${options.subSize || 12}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(options.subtext, centerX, centerY + 18);
+      }
+      ctx.restore();
+    },
+  };
+
+  function renderCharts(counts, formal, diniyah, alquran) {
+    if (typeof window.Chart === "undefined") return;
+    const distributionCanvas = document.getElementById("distributionChart");
+    const comparisonCanvas = document.getElementById("comparisonChart");
+    if (!distributionCanvas || !comparisonCanvas) return;
+
+    const formalTotal = formal.reduce((sum, item) => sum + (item.studentCount || 0), 0);
+    const diniyahTotal = diniyah.reduce((sum, item) => sum + (item.studentCount || 0), 0);
+    const distributionLabels = ["Santri Banin", "Santri Banat", "Murid Formal", "Murid Diniyah", "Anggota Al-Qur'an"];
+    const distributionValues = [counts.banin, counts.banat, formalTotal, diniyahTotal, alquran.totalMembers];
+
+    if (distributionChart) distributionChart.destroy();
+    distributionChart = new window.Chart(distributionCanvas, {
+      type: "doughnut",
+      data: {
+        labels: distributionLabels,
+        datasets: [{
+          data: distributionValues,
+          backgroundColor: CHART_PALETTE,
+          borderColor: "#ffffff",
+          borderWidth: 3,
+          hoverOffset: 10,
+          hoverBorderColor: "#ffffff",
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "68%",
+        plugins: {
+          legend: {
+            position: "right",
+            labels: { usePointStyle: true, pointStyle: "circle", padding: 14, boxWidth: 9, font: { size: 12, weight: "600" }, color: "#475569" },
+          },
+          centerText: { text: numberFormat.format(counts.santri), subtext: "Total Santri", size: 30, subSize: 12 },
+          tooltip: {
+            callbacks: { label: (context) => ` ${context.label}: ${numberFormat.format(context.parsed)}` },
+          },
+        },
+      },
+      plugins: [centerTextPlugin],
+    });
+
+    const barLabels = [
+      ...formal.map((item) => item.nama_lembaga || "Lembaga"),
+      ...diniyah.map((item) => item.nama_lembaga || "Lembaga"),
+      ...alquran.majlis.map((item) => item.nama_majlis || "Majlis"),
+    ];
+    const barValues = [
+      ...formal.map((item) => item.studentCount || 0),
+      ...diniyah.map((item) => item.studentCount || 0),
+      ...alquran.majlis.map((item) => item.memberCount || 0),
+    ];
+    const BAR_GRADIENTS = [
+      ["#10b981", "#047857"],
+      ["#38bdf8", "#1d4ed8"],
+      ["#fbbf24", "#b45309"],
+      ["#a78bfa", "#6d28d9"],
+      ["#f472b6", "#be185d"],
+    ];
+    const barGradient = (context) => {
+      const pair = BAR_GRADIENTS[context.dataIndex % BAR_GRADIENTS.length];
+      const { ctx, chartArea } = context.chart;
+      if (!chartArea) return pair[0];
+      const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+      gradient.addColorStop(0, pair[0]);
+      gradient.addColorStop(1, pair[1]);
+      return gradient;
+    };
+
+    if (comparisonChart) comparisonChart.destroy();
+    comparisonChart = new window.Chart(comparisonCanvas, {
+      type: "bar",
+      data: {
+        labels: barLabels,
+        datasets: [{
+          data: barValues,
+          backgroundColor: barGradient,
+          borderColor: barGradient,
+          borderWidth: 0,
+          borderRadius: 8,
+          maxBarThickness: 46,
+          hoverBackgroundColor: barGradient,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: { label: (context) => ` ${numberFormat.format(context.parsed)} murid/anggota` },
+          },
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: "#475569", font: { size: 11, weight: "600" }, maxRotation: 45, minRotation: 0, autoSkip: false } },
+          y: { beginAtZero: true, grid: { color: "#eef2f5" }, ticks: { color: "#94a3b8", font: { size: 11 }, precision: 0 } },
+        },
+      },
+    });
+  }
+
+  function renderStatistics(counts, formal, diniyah, alquran, date, santriProfiles, kamarProfiles) {
     document.querySelector('[data-counter="santri"]').textContent = numberFormat.format(counts.santri);
     document.querySelector('[data-counter="banin"]').textContent = numberFormat.format(counts.banin);
     document.querySelector('[data-counter="banat"]').textContent = numberFormat.format(counts.banat);
@@ -224,8 +426,12 @@
     renderInstitutionList("formal", formal);
     renderInstitutionList("diniyah", diniyah);
     renderMajlisList(alquran.majlis);
+    renderSummaryDetails("santri", santriProfiles, counts.santri, "santri");
+    renderSummaryDetails("kamar", kamarProfiles, counts.kamar, "santri");
+    renderSummaryDetails("alquran", alquran.memberProfiles, alquran.totalMembers, "santri");
     renderAttendanceList("formal", formal);
     renderAttendanceList("diniyah", diniyah);
+    renderCharts(counts, formal, diniyah, alquran);
     const today = new Date(`${date}T00:00:00`);
     const formattedDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(today);
     document.querySelectorAll("[data-attendance-date]").forEach((element) => {
@@ -236,14 +442,19 @@
   async function loadAndRenderStatistics() {
     if (!supabase) throw new Error("Koneksi Supabase tidak tersedia.");
     const date = localDateValue();
-    const santriRowsPromise = loadRows("santri", "id, id_santri, gender, status");
-    const [santriRows, kamar, formal, diniyah, alquran] = await Promise.all([
+    const santriRowsPromise = loadRows("santri", "id, id_santri, nama, gender, status");
+    const [santriRows, kamarMembers, formal, diniyah, alquran] = await Promise.all([
       santriRowsPromise,
-      loadCount("kamar_anggota"),
+      loadRows("kamar_anggota", "santri_id"),
       loadSchoolStatistics("formal", date, santriRowsPromise),
       loadSchoolStatistics("diniyah", date, santriRowsPromise),
       loadAlquranStatistics(santriRowsPromise),
     ]);
+    const santriProfiles = santriRows.map((student) => ({
+      name: student.nama || "",
+      gender: student.gender || "",
+    }));
+    const kamarProfiles = studentProfilesForIds(kamarMembers.map((member) => member.santri_id), indexStudentsById(santriRows));
     const genderCounts = santriRows.reduce((counts, student) => {
       const gender = String(student.gender || "").trim().toLocaleLowerCase("id");
       if (gender === "putra") counts.banin += 1;
@@ -252,9 +463,9 @@
     }, { banin: 0, banat: 0 });
     renderStatistics({
       santri: santriRows.length,
-      kamar,
+      kamar: kamarMembers.length,
       ...genderCounts,
-    }, formal, diniyah, alquran, date);
+    }, formal, diniyah, alquran, date, santriProfiles, kamarProfiles);
   }
 
   async function refreshStatistics() {

@@ -15,6 +15,7 @@
     <div class="dashboard-shell">
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
+
           <img class="sidebar-logo" src="assets/logo.png" alt="Logo Pondok Pesantren Al Anwar">
           <div class="sidebar-brand-name"><strong>AL ANWAR</strong><span>Patereman · Modung · Bangkalan</span></div>
           <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Tutup menu">×</button>
@@ -56,39 +57,59 @@
             <h1>Assalamu'alaikum, <span data-user-name>arfat</span></h1>
             <p class="muted">Statistik pesantren dan lembaga pendidikan yang diperbarui langsung dari Supabase.</p>
           </section>
-          <section class="content-card dashboard-announcements" aria-label="Papan Pengumuman dan Pengingat">
-            <div class="announcement-board-heading"><div><p class="eyebrow">INFORMASI INTERNAL</p><h2>Papan Pengumuman &amp; Pengingat</h2></div><span class="announcement-board-count" data-dashboard-announcement-count>—</span></div>
-            <div class="announcement-board-list" data-dashboard-announcements aria-live="polite"><p class="statistics-loading">Memuat pengumuman...</p></div>
-          </section>
           <section class="summary-grid" aria-label="Ringkasan statistik pesantren">
             <article class="summary-card summary-card-santri">
-              <span class="summary-watermark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3M16 5.5a3 3 0 0 1 0 5.8M17 15c2.4.8 3.8 2.5 4.2 5"/></svg></span>
-              <div class="summary-card-content">
-                <div class="summary-card-top"><span>Total Santri</span></div>
-                <strong data-counter="santri">—</strong>
-                <div class="summary-gender-breakdown" aria-label="Rincian santri berdasarkan jenis kelamin">
-                  <span class="gender-badge gender-banin"><strong data-counter="banin">—</strong><small>Banin (Putra)</small></span>
-                  <span class="gender-badge gender-banat"><strong data-counter="banat">—</strong><small>Banat (Putri)</small></span>
+              <div class="summary-card-main">
+                <span class="summary-watermark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 2.7-5.3 6.5-5.3s6 1.8 6.5 5.3M16 5.5a3 3 0 0 1 0 5.8M17 15c2.4.8 3.8 2.5 4.2 5"/></svg></span>
+                <div class="summary-card-content">
+                  <div class="summary-card-top"><span>Total Santri</span></div>
+                  <strong data-counter="santri">—</strong>
+                  <div class="summary-gender-breakdown" aria-label="Rincian santri berdasarkan jenis kelamin">
+                    <span class="gender-badge gender-banin"><strong data-counter="banin">—</strong><small>Banin (Putra)</small></span>
+                    <span class="gender-badge gender-banat"><strong data-counter="banat">—</strong><small>Banat (Putri)</small></span>
+                  </div>
+                  <a class="summary-card-link" href="pages/santri.html"><span>Lihat Detail</span><span aria-hidden="true">→</span></a>
                 </div>
-                <a class="summary-card-link" href="pages/santri.html"><span>Lihat Detail</span><span aria-hidden="true">→</span></a>
+              </div>
+              <div class="summary-card-footer">
+                <p class="summary-card-footer-heading">Komposisi Santri</p>
+                <div class="summary-progress-metrics" data-summary-metrics="santri"></div>
+                <div class="summary-segmented-bar" data-summary-segments="santri" role="img" aria-label="Komposisi jenis kelamin santri"></div>
+                <div class="summary-avatar-row" data-summary-avatars="santri"></div>
               </div>
             </article>
             <article class="summary-card summary-card-kamar">
-              <span class="summary-watermark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13M3 15h18M7 10h3v3H7zM3 20v2M21 20v2"/></svg></span>
-              <div class="summary-card-content">
-                <div class="summary-card-top"><span>Penghuni Kamar</span></div>
-                <strong data-counter="kamar">—</strong>
-                <small class="summary-description">Anggota kamar terdaftar</small>
-                <a class="summary-card-link" href="pages/kamar.html"><span>Lihat Detail</span><span aria-hidden="true">→</span></a>
+              <div class="summary-card-main">
+                <span class="summary-watermark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13M3 15h18M7 10h3v3H7zM3 20v2M21 20v2"/></svg></span>
+                <div class="summary-card-content">
+                  <div class="summary-card-top"><span>Penghuni Kamar</span></div>
+                  <strong data-counter="kamar">—</strong>
+                  <small class="summary-description">Anggota kamar terdaftar</small>
+                  <a class="summary-card-link" href="pages/kamar.html"><span>Lihat Detail</span><span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+              <div class="summary-card-footer">
+                <p class="summary-card-footer-heading">Komposisi Penghuni</p>
+                <div class="summary-progress-metrics" data-summary-metrics="kamar"></div>
+                <div class="summary-segmented-bar" data-summary-segments="kamar" role="img" aria-label="Komposisi penghuni kamar"></div>
+                <div class="summary-avatar-row" data-summary-avatars="kamar"></div>
               </div>
             </article>
             <article class="summary-card summary-card-alquran">
-              <span class="summary-watermark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h8"/></svg></span>
-              <div class="summary-card-content">
-                <div class="summary-card-top"><span>Anggota Al-Qur'an</span></div>
-                <strong data-counter="alquran">—</strong>
-                <small class="summary-description">Anggota majlis terdaftar</small>
-                <a class="summary-card-link" href="pages/alquran.html"><span>Lihat Detail</span><span aria-hidden="true">→</span></a>
+              <div class="summary-card-main">
+                <span class="summary-watermark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h8"/></svg></span>
+                <div class="summary-card-content">
+                  <div class="summary-card-top"><span>Anggota Al-Qur'an</span></div>
+                  <strong data-counter="alquran">—</strong>
+                  <small class="summary-description">Anggota majlis terdaftar</small>
+                  <a class="summary-card-link" href="pages/alquran.html"><span>Lihat Detail</span><span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+              <div class="summary-card-footer">
+                <p class="summary-card-footer-heading">Komposisi Anggota</p>
+                <div class="summary-progress-metrics" data-summary-metrics="alquran"></div>
+                <div class="summary-segmented-bar" data-summary-segments="alquran" role="img" aria-label="Komposisi anggota Al-Qur'an"></div>
+                <div class="summary-avatar-row" data-summary-avatars="alquran"></div>
               </div>
             </article>
           </section>
@@ -115,6 +136,20 @@
               </div>
               <div class="majlis-list" data-majlis-list aria-live="polite"><p class="statistics-loading">Memuat statistik majlis...</p></div>
             </article>
+          </section>
+          <section class="charts-grid" aria-label="Grafik visual statistik pesantren">
+            <article class="content-card chart-card distribution-chart-card">
+              <div class="card-heading panel-color-heading chart-color-heading"><div><p class="eyebrow">DISTRIBUSI</p><h2>Proporsi Santri &amp; Unit Pendidikan</h2></div><span class="card-date">TOTAL SANTRI</span></div>
+              <div class="chart-canvas-wrap"><canvas id="distributionChart" role="img" aria-label="Diagram cincin proporsi santri dan unit pendidikan"></canvas></div>
+            </article>
+            <article class="content-card chart-card comparison-chart-card">
+              <div class="card-heading panel-color-heading chart-color-heading"><div><p class="eyebrow">PERBANDINGAN</p><h2>Murid per Lembaga &amp; Majlis</h2></div><span class="card-date">AKTIF</span></div>
+              <div class="chart-canvas-wrap"><canvas id="comparisonChart" role="img" aria-label="Diagram batang perbandingan jumlah murid per lembaga dan majlis"></canvas></div>
+            </article>
+          </section>
+          <section class="content-card dashboard-announcements" aria-label="Papan Pengumuman dan Pengingat">
+            <div class="announcement-board-heading"><div><p class="eyebrow">INFORMASI INTERNAL</p><h2>Papan Pengumuman &amp; Pengingat</h2></div><span class="announcement-board-count" data-dashboard-announcement-count>—</span></div>
+            <div class="announcement-board-list" data-dashboard-announcements aria-live="polite"><p class="statistics-loading">Memuat pengumuman...</p></div>
           </section>
           <section class="institution-statistics-grid attendance-statistics" aria-label="Absensi hari ini per lembaga">
             <article class="content-card institution-statistics-panel formal-statistics-panel">
@@ -143,6 +178,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
     <script src="js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/transition.js"></script>
   </body>

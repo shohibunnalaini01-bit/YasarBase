@@ -2,7 +2,174 @@
   const REGIONS_API_URL = "https://www.emsifa.com/api-wilayah-indonesia/api";
   const form = document.querySelector("#record-form");
   const fieldsContainer = document.querySelector("#form-fields");
+  const profileDialog = document.querySelector("#santri-profile-dialog");
+  const profileIdentityFields = document.querySelector("#profile-identity-fields");
+  const profileEducationCards = document.querySelector("#profile-education-cards");
+  const supabase = window.portalSupabaseClient;
   const requestVersions = new WeakMap();
+
+  function appendProfileField(container, labelText, valueText) {
+    const row = document.createElement("div");
+    row.className = "santri-profile-field";
+    const label = document.createElement("dt");
+    label.textContent = labelText;
+    const separator = document.createElement("span");
+    separator.className = "santri-profile-separator";
+    separator.textContent = ":";
+    const value = document.createElement("dd");
+    value.textContent = String(valueText ?? "").trim() || "—";
+    row.append(label, separator, value);
+    container.append(row);
+  }
+
+  function appendProfileCard(title, entries) {
+    const card = document.createElement("article");
+    card.className = "santri-profile-card";
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    const details = document.createElement("dl");
+    details.className = "santri-profile-card-fields";
+    entries.forEach(([label, value]) => appendProfileField(details, label, value));
+    card.append(heading, details);
+    profileEducationCards.append(card);
+    return card;
+  }
+
+  async function fetchProfileRows(table, filters, orderBy) {
+    if (!supabase) throw new Error("Koneksi Supabase tidak tersedia.");
+    let query = supabase.from(table).select("*");
+    Object.entries(filters).forEach(([key, value]) => {
+      query = query.eq(key, value);
+    });
+    if (orderBy) query = query.order(orderBy, { ascending: false });
+    const { data, error } = await query.limit(1);
+    if (error) throw error;
+    return data?.[0] || null;
+  }
+
+  async function fetchRelatedRow(table, id) {
+    if (id === null || id === undefined || id === "") return null;
+    return fetchProfileRows(table, { id });
+  }
+
+  function setProfileCardError(card, error) {
+    const details = card.querySelector(".santri-profile-card-fields");
+    const message = document.createElement("p");
+    message.className = "santri-profile-load-error";
+    message.textContent = `Gagal memuat data: ${error.message}`;
+    details.replaceChildren(message);
+  }
+
+  async function loadProfileCard(title, loadEntries, emptyText) {
+    const card = appendProfileCard(title, [["Status", "Memuat data..."]]);
+    try {
+      const entries = await loadEntries();
+      card.querySelector(".santri-profile-card-fields").replaceChildren();
+      if (!entries) {
+        appendProfileField(card.querySelector(".santri-profile-card-fields"), "Informasi", emptyText);
+        return;
+      }
+      entries.forEach(([label, value]) => appendProfileField(card.querySelector(".santri-profile-card-fields"), label, value));
+    } catch (error) {
+      setProfileCardError(card, error);
+    }
+  }
+
+  async function loadRoomProfile(studentId) {
+    const membership = await fetchProfileRows("kamar_anggota", { santri_id: studentId });
+    if (!membership) return null;
+    const room = await fetchRelatedRow("kamar", membership.kamar_id);
+    if (!room) return [["Kamar Asrama", "Data kamar tidak ditemukan"]];
+    return [["Nama kamar", room.nama_kamar], ["Kode kamar", room.kode_kamar]];
+  }
+
+  async function loadLeadershipProfile(studentId) {
+    const assignment = await fetchProfileRows("pengurus", { santri_id: studentId });
+    if (!assignment) return null;
+    const position = await fetchRelatedRow("jabatan", assignment.jabatan_id);
+    if (!position) return [["Jabatan", "Data jabatan tidak ditemukan"], ["Divisi", assignment.divisi]];
+    return [
+      ["Nama jabatan", position.nama_jabatan],
+      ["Divisi", position.divisi || position.nama_divisi || assignment.divisi],
+    ];
+  }
+
+  async function loadQuranProfile(studentId) {
+    const membership = await fetchProfileRows("alquran_anggota", { santri_id: studentId });
+    if (!membership) return null;
+    const majlis = await fetchRelatedRow("alquran_majlis", membership.majlis_id);
+    if (!majlis) return [["Majlis", "Data majlis tidak ditemukan"]];
+    const [muallim, exam] = await Promise.all([
+      fetchRelatedRow("santri", majlis.muallim_santri_id),
+      fetchProfileRows("alquran_ujian", { santri_id: studentId }, "tanggal_ujian"),
+    ]);
+    const scores = exam
+      ? [exam.nilai_kelancaran, exam.nilai_tajwid, exam.nilai_fashahah]
+        .filter((score) => score !== null && score !== undefined && score !== "")
+        .map(Number)
+        .filter(Number.isFinite)
+      : [];
+    const average = scores.length
+      ? (scores.reduce((total, score) => total + score, 0) / scores.length).toFixed(2)
+      : "—";
+    return [
+      ["Nama majlis", majlis.nama_majlis],
+      ["Muallim", muallim?.nama],
+      ["Rata-rata ujian terakhir", average],
+      ["Status ujian terakhir", exam?.status_ujian],
+      ["Tanggal ujian terakhir", exam?.tanggal_ujian],
+    ];
+  }
+
+  async function loadSchoolProfile(table, studentCode) {
+    const enrollment = await fetchProfileRows(table, { santri_id: studentCode });
+    if (!enrollment) return null;
+    const institutionTable = table === "formal_siswa" ? "formal_lembaga" : "diniyah_lembaga";
+    const classTable = table === "formal_siswa" ? "formal_rombel" : "diniyah_rombel";
+    const [institution, classroom] = await Promise.all([
+      fetchRelatedRow(institutionTable, enrollment.lembaga_id),
+      fetchRelatedRow(classTable, enrollment.rombel_id),
+    ]);
+    return [
+      ["Nama lembaga", institution?.nama_lembaga],
+      ["Jenjang", institution?.jenjang],
+      ["Rombel / kelas", classroom?.nama_kelas],
+    ];
+  }
+
+  async function openSantriProfile(record) {
+    const nameParts = String(record.nama || "").trim().split(/\s+/).filter(Boolean);
+    document.querySelector("#santri-profile-title").textContent = record.nama || "Nama Santri";
+    document.querySelector("#profile-avatar").textContent =
+      nameParts.slice(0, 2).map((part) => Array.from(part)[0] || "").join("").toLocaleUpperCase("id") || "—";
+    document.querySelector("#profile-id").textContent = `ID Santri ${record.id_santri || "—"}`;
+    const status = record.status === "Boyong / Alumni" ? "Alumni" : record.status;
+    document.querySelector("#profile-status").textContent = status || "Status —";
+    profileIdentityFields.replaceChildren();
+    [
+      ["ID Santri", record.id_santri],
+      ["NIK", record.nik || record.NIK],
+      ["Nama lengkap", record.nama],
+      ["Jenis kelamin", record.gender],
+      ["Tempat / tanggal lahir", [record.tempat_lahir, record.tanggal_lahir].filter(Boolean).join(" / ")],
+      ["Alamat lengkap", record.alamat || [record.detail_alamat, record.desa, record.kecamatan, record.kabupaten, record.provinsi].filter(Boolean).join(", ")],
+      ["Nama wali", record.nama_wali],
+      ["No. HP wali", record.no_hp_wali],
+      ["Tahun masuk", record.tahun_masuk],
+      ["Status", status],
+    ].forEach(([label, value]) => appendProfileField(profileIdentityFields, label, value));
+
+    profileEducationCards.replaceChildren();
+    profileDialog.querySelector('[data-profile-tab="identity"]').click();
+    profileDialog.showModal();
+    await Promise.all([
+      loadProfileCard("Kamar Asrama", () => loadRoomProfile(record.id), "Belum masuk kamar"),
+      loadProfileCard("Kepengurusan", () => loadLeadershipProfile(record.id), "Belum terdaftar sebagai pengurus"),
+      loadProfileCard("Program Al-Qur'an", () => loadQuranProfile(record.id), "Belum terdaftar di majlis Al-Qur'an"),
+      loadProfileCard("Sekolah Formal", () => loadSchoolProfile("formal_siswa", record.id_santri), "Belum terdaftar di sekolah formal"),
+      loadProfileCard("Sekolah Diniyah", () => loadSchoolProfile("diniyah_siswa", record.id_santri), "Belum terdaftar di sekolah diniyah"),
+    ]);
+  }
 
   function getField(name) {
     return form.querySelector(`[name="${name}"]`);
@@ -138,6 +305,22 @@
     }
   });
 
+  profileDialog.addEventListener("click", (event) => {
+    const tab = event.target.closest("[data-profile-tab]");
+    if (tab) {
+      const selectedTab = tab.dataset.profileTab;
+      profileDialog.querySelectorAll("[data-profile-tab]").forEach((button) => {
+        const selected = button === tab;
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-selected", String(selected));
+      });
+      profileDialog.querySelectorAll(".santri-profile-panel").forEach((panel) => {
+        panel.hidden = panel.id !== `profile-panel-${selectedTab}`;
+      });
+    }
+    if (event.target.closest("[data-profile-close]")) profileDialog.close();
+  });
+
   form.addEventListener("submit", () => {
     const address = getField("alamat");
     if (!address) return;
@@ -170,6 +353,8 @@
     itemLabel: "Santri",
     group: "MASTER",
     canMutate: window.portalUserRole === "superadmin",
+    showDetailAction: true,
+    onDetail: openSantriProfile,
     readOnlyMessage: "Hanya Superadmin yang dapat menambah, mengubah, atau menghapus data santri.",
     columns: [
       { key: "id_santri", label: "ID Santri" },

@@ -45,6 +45,8 @@
     addButton.setAttribute("aria-label", `Tambah ${config.itemLabel}`);
     addButton.innerHTML = '<span aria-hidden="true">＋</span> Tambah';
     const canMutate = config.canMutate !== false;
+    const showDetailAction = Boolean(config.showDetailAction);
+    const hasActionColumn = canMutate || showDetailAction;
     const readOnlyMessage = config.readOnlyMessage || "Perubahan data hanya dapat dilakukan oleh Superadmin.";
     addButton.hidden = !canMutate;
     const dialog = document.querySelector("#record-dialog");
@@ -285,24 +287,29 @@
       currentPage = Math.min(currentPage, totalPages);
       const pageRecords = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-      tableHead.innerHTML = `${tableColumns.map((column) => `<th scope="col">${escapeHTML(column.label)}</th>`).join("")}${canMutate ? '<th class="table-actions-heading" scope="col">Aksi</th>' : ""}`;
+      tableHead.innerHTML = `${tableColumns.map((column) => `<th scope="col">${escapeHTML(column.label)}</th>`).join("")}${hasActionColumn ? '<th class="table-actions-heading" scope="col">Aksi</th>' : ""}`;
 
       if (!pageRecords.length) {
         const message = records.length
           ? "Pencarian tidak menemukan data."
           : (canMutate ? "Belum ada data. Tambahkan data pertama untuk memulai." : "Data belum tersedia.");
-        tableBody.innerHTML = `<tr><td class="empty-state" colspan="${tableColumns.length + (canMutate ? 1 : 0)}">${message}</td></tr>`;
+        tableBody.innerHTML = `<tr><td class="empty-state" colspan="${tableColumns.length + (hasActionColumn ? 1 : 0)}">${message}</td></tr>`;
       } else {
         tableBody.innerHTML = pageRecords.map((record) => `
           <tr data-record-id="${escapeHTML(record[recordIdKey])}" data-status-tone="${getStatusTone(record.status)}">
             ${tableColumns.map((column) => renderTableCell(record, column)).join("")}
-            ${canMutate ? `<td class="table-actions">
+            ${hasActionColumn ? `<td class="table-actions">
+              ${showDetailAction ? `<button class="row-action" type="button" data-action="detail" aria-label="Lihat profil ${escapeHTML(config.itemLabel)}" title="Detail / Profil">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>` : ""}
+              ${canMutate ? `
               <button class="row-action" type="button" data-action="edit" aria-label="Ubah data" title="Ubah data">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="m16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
               </button>
               <button class="row-action row-action-delete" type="button" data-action="delete" aria-label="Hapus data" title="${escapeHTML(config.preventDelete?.(record) || "Hapus data")}"${config.preventDelete?.(record) ? " disabled" : ""}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>
               </button>
+              ` : ""}
             </td>` : ""}
           </tr>
         `).join("");
@@ -450,7 +457,8 @@
       if (!record) return;
 
       if (actionButton.dataset.action === "detail") {
-        openDetails(record);
+        if (config.onDetail) config.onDetail(record);
+        else openDetails(record);
         return;
       }
 

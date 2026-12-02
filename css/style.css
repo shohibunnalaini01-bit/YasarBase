@@ -1970,3 +1970,99 @@ input[readonly] {
 @media (prefers-reduced-motion: reduce) {
   .announcement-modal-overlay, .announcement-modal-card { animation: none; }
 }
+
+.santri-profile-dialog {
+  width: 95%;
+  max-width: 920px;
+  max-height: 90vh;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 20px;
+  color: #1e293b;
+  background: #fff;
+  box-shadow: 0 28px 80px rgb(15 23 42 / 28%);
+}
+.santri-profile-dialog::backdrop { background: rgb(15 23 42 / 56%); backdrop-filter: blur(4px); }
+.santri-profile-layout { display: grid; min-height: 540px; grid-template-columns: minmax(240px, .78fr) minmax(0, 1.65fr); }
+.santri-profile-identity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 28px;
+  border-radius: 20px 0 0 20px;
+  color: #fff;
+  background: linear-gradient(145deg, #059669, #047857);
+  text-align: center;
+}
+.santri-profile-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+  font-size: 24px;
+  line-height: 1;
+}
+.santri-profile-kicker { margin: 0 0 22px; color: rgb(255 255 255 / 78%); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+.santri-profile-avatar {
+  display: grid;
+  width: 112px;
+  height: 112px;
+  place-items: center;
+  border: 4px solid rgb(255 255 255 / 76%);
+  border-radius: 50%;
+  color: #047857;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(0 42 27 / 22%);
+  font-size: 34px;
+  font-weight: 800;
+}
+.santri-profile-identity h2 { margin: 22px 0 6px; color: #fff; font-size: 22px; line-height: 1.35; overflow-wrap: anywhere; }
+.santri-profile-id { margin: 0 0 17px; color: rgb(255 255 255 / 82%); font-size: 13px; font-weight: 600; }
+.santri-profile-status { padding: 7px 13px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; color: #fff; background: rgb(255 255 255 / 15%); font-size: 12px; font-weight: 700; }
+.santri-profile-information { min-width: 0; padding: 26px 30px 30px; }
+.santri-profile-tabs { display: flex; gap: 20px; margin-bottom: 22px; border-bottom: 1px solid #e2e8f0; }
+.santri-profile-tab { min-height: 42px; padding: 0 2px 11px; border: 0; border-bottom: 2px solid transparent; color: #64748b; background: transparent; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.santri-profile-tab.is-active { border-bottom-color: #059669; color: #047857; }
+.santri-profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; }
+.santri-profile-field { display: grid; min-width: 0; grid-template-columns: minmax(92px, 1fr) 10px minmax(0, 1.35fr); gap: 6px; align-items: start; padding: 12px 0; border-bottom: 1px solid #eef2f0; }
+.santri-profile-field dt, .santri-profile-field dd { min-width: 0; margin: 0; font-size: 12px; line-height: 1.55; }
+.santri-profile-field dt { color: #64748b; font-weight: 600; }
+.santri-profile-separator { color: #94a3b8; font-size: 12px; }
+.santri-profile-field dd { color: #1e293b; font-weight: 650; overflow-wrap: anywhere; }
+.santri-profile-fields > .santri-profile-field:nth-child(5), .santri-profile-fields > .santri-profile-field:nth-child(6) { grid-column: 1 / -1; }
+.santri-profile-fields > .santri-profile-field:nth-child(5) { grid-template-columns: minmax(92px, 1fr) 10px minmax(0, 3.7fr); }
+.santri-profile-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.santri-profile-card { min-width: 0; padding: 15px; border: 1px solid #e6eeea; border-radius: 13px; background: #fbfdfc; }
+.santri-profile-card h3 { margin: 0 0 7px; color: #047857; font-size: 13px; font-weight: 800; }
+.santri-profile-card-fields { margin: 0; }
+.santri-profile-card-fields .santri-profile-field { grid-template-columns: minmax(82px, 1fr) 8px minmax(0, 1.2fr); gap: 4px; padding: 7px 0; }
+.santri-profile-card-fields .santri-profile-field dt, .santri-profile-card-fields .santri-profile-field dd { font-size: 11px; }
+.santri-profile-load-error { margin: 8px 0 0; color: #b91c1c; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+body[data-page="santri"] .table-actions-heading, body[data-page="santri"] .table-actions { width: 124px; min-width: 124px; }
+
+@media (max-width: 760px) {
+  .santri-profile-layout { grid-template-columns: minmax(0, 1fr); }
+  .santri-profile-identity { min-height: 290px; padding: 38px 22px 24px; border-radius: 20px 20px 0 0; }
+  .santri-profile-kicker { margin-bottom: 14px; }
+  .santri-profile-avatar { width: 84px; height: 84px; font-size: 28px; }
+  .santri-profile-identity h2 { margin-top: 14px; font-size: 19px; }
+  .santri-profile-information { padding: 20px; }
+}
+
+@media (max-width: 520px) {
+  .santri-profile-tabs { gap: 15px; }
+  .santri-profile-tab { font-size: 11px; }
+  .santri-profile-fields, .santri-profile-cards { grid-template-columns: minmax(0, 1fr); }
+  .santri-profile-fields > .santri-profile-field:nth-child(5), .santri-profile-fields > .santri-profile-field:nth-child(6) { grid-column: auto; }
+  .santri-profile-fields > .santri-profile-field:nth-child(5) { grid-template-columns: minmax(92px, 1fr) 10px minmax(0, 1.35fr); }
+}

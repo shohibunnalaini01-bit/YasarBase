@@ -31,6 +31,30 @@
       </div>
     </div>
     <dialog class="record-dialog" id="record-dialog"><form id="record-form"><input id="record-id" name="recordId" type="hidden"><div class="dialog-heading"><div><p class="eyebrow" id="dialog-eyebrow">MASTER</p><h2 id="dialog-title">Tambah Santri</h2></div><button class="dialog-close" id="close-dialog" type="button" aria-label="Tutup">×</button></div><div class="form-fields" id="form-fields"></div><p class="dialog-error" id="dialog-error" hidden></p><div class="dialog-actions"><button class="button-secondary" id="cancel-dialog" type="button">Batal</button><button class="button-primary" type="submit">Simpan data</button></div></form></dialog>
+    <dialog class="santri-profile-dialog" id="santri-profile-dialog" aria-labelledby="santri-profile-title">
+      <div class="santri-profile-layout">
+        <aside class="santri-profile-identity">
+          <button class="santri-profile-close" type="button" data-profile-close aria-label="Tutup profil">×</button>
+          <p class="santri-profile-kicker">PROFIL SANTRI</p>
+          <span class="santri-profile-avatar" id="profile-avatar" aria-hidden="true">—</span>
+          <h2 id="santri-profile-title">Nama Santri</h2>
+          <p class="santri-profile-id" id="profile-id">ID Santri —</p>
+          <span class="santri-profile-status" id="profile-status">Status —</span>
+        </aside>
+        <section class="santri-profile-information">
+          <nav class="santri-profile-tabs" role="tablist" aria-label="Informasi profil santri">
+            <button class="santri-profile-tab is-active" id="profile-tab-identity" type="button" role="tab" aria-selected="true" aria-controls="profile-panel-identity" data-profile-tab="identity">Identitas Santri</button>
+            <button class="santri-profile-tab" id="profile-tab-education" type="button" role="tab" aria-selected="false" aria-controls="profile-panel-education" data-profile-tab="education">Kepesantrenan &amp; Pendidikan</button>
+          </nav>
+          <div class="santri-profile-panel" id="profile-panel-identity" role="tabpanel" aria-labelledby="profile-tab-identity">
+            <dl class="santri-profile-fields" id="profile-identity-fields"></dl>
+          </div>
+          <div class="santri-profile-panel" id="profile-panel-education" role="tabpanel" aria-labelledby="profile-tab-education" hidden>
+            <div class="santri-profile-cards" id="profile-education-cards"></div>
+          </div>
+        </section>
+      </div>
+    </dialog>
     <script src="../js/toast.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase-config.js"></script><script src="../js/auth.js"></script><script src="../js/code-generator.js"></script><script src="../js/module-crud.js"></script><script src="../js/santri.js"></script><script src="../js/transition.js"></script>
   </body>
 </html>

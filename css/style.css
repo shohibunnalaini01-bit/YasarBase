@@ -2049,7 +2049,36 @@ input[readonly] {
 .santri-profile-card-fields .santri-profile-field { grid-template-columns: minmax(82px, 1fr) 8px minmax(0, 1.2fr); gap: 4px; padding: 7px 0; }
 .santri-profile-card-fields .santri-profile-field dt, .santri-profile-card-fields .santri-profile-field dd { font-size: 11px; }
 .santri-profile-load-error { margin: 8px 0 0; color: #b91c1c; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
-body[data-page="santri"] .table-actions-heading, body[data-page="santri"] .table-actions { width: 124px; min-width: 124px; }
+body[data-page="santri"] .table-actions-heading, body[data-page="santri"] .table-actions { width: 112px; min-width: 112px; }
+.santri-table { width: 100%; min-width: 940px !important; table-layout: fixed; }
+.santri-table th, .santri-table td { padding-right: 8px !important; padding-left: 8px !important; }
+.santri-table th { font-size: 10px; }
+.santri-table td { font-size: 12px; }
+.santri-table th:nth-child(1), .santri-table td:nth-child(1) { width: 8%; }
+.santri-table th:nth-child(2), .santri-table td:nth-child(2) { width: 14%; }
+.santri-table th:nth-child(3), .santri-table td:nth-child(3) { width: 5%; }
+.santri-table th:nth-child(4), .santri-table td:nth-child(4) { width: 9%; }
+.santri-table th:nth-child(5), .santri-table td:nth-child(5) { width: 9%; }
+.santri-table th:nth-child(6), .santri-table td:nth-child(6) { width: 16%; }
+.santri-table th:nth-child(7), .santri-table td:nth-child(7) { width: 11%; }
+.santri-table th:nth-child(8), .santri-table td:nth-child(8) { width: 7%; }
+.santri-table th:nth-child(9), .santri-table td:nth-child(9) { width: 9%; }
+.santri-table th:nth-child(10), .santri-table td:nth-child(10) { width: 12%; }
+.santri-table th:nth-child(1), .santri-table td:nth-child(1),
+.santri-table th:nth-child(3), .santri-table td:nth-child(3),
+.santri-table th:nth-child(4), .santri-table td:nth-child(4),
+.santri-table th:nth-child(5), .santri-table td:nth-child(5),
+.santri-table th:nth-child(8), .santri-table td:nth-child(8),
+.santri-table th:nth-child(9), .santri-table td:nth-child(9),
+.santri-table th:nth-child(10), .santri-table td:nth-child(10) { white-space: nowrap; }
+.santri-table .record-badge { border-radius: 999px; white-space: nowrap; }
+.santri-table .table-person-cell { max-width: 100%; gap: 6px; }
+.santri-table .table-person-cell > strong { min-width: 0; overflow: hidden; font-size: 12px; text-overflow: ellipsis; }
+.santri-table .table-person-avatar { width: 26px; height: 26px; flex-basis: 26px; }
+.santri-table .row-action { width: 28px; height: 28px; }
+.santri-table .row-action svg { width: 16px; height: 16px; flex-basis: 16px; }
+.santri-table .table-actions { padding-right: 6px !important; padding-left: 6px !important; }
+.santri-table .table-actions-heading, .santri-table .table-actions { width: 112px; min-width: 112px; }
 
 @media (max-width: 760px) {
   .santri-profile-layout { grid-template-columns: minmax(0, 1fr); }

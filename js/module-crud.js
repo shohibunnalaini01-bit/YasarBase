@@ -233,18 +233,25 @@
         ?.map((key) => String(record[key] ?? "").trim())
         .filter(Boolean)
         .join(", ");
-      const rawValue = combinedValue || String(record[column.key] ?? "");
+      const rawValue = column.formatValue
+        ? String(column.formatValue(record) ?? "")
+        : combinedValue || String(record[column.key] ?? "");
       const value = column.displayMap?.[rawValue] ?? rawValue;
       if (column.id) {
         return `<td><button class="record-id-button" type="button" data-action="detail" aria-label="Lihat detail ${escapeHTML(config.itemLabel)} ${escapeHTML(value)}" title="Klik untuk melihat detail">${escapeHTML(value)}</button></td>`;
       }
 
       if (column.badge === "gender" || column.badge === "status") {
-        const normalized = value.toLocaleLowerCase("id");
+        const normalized = String(record[column.key] ?? "").trim().toLocaleLowerCase("id");
+        const isMale = ["putra", "laki-laki", "laki laki"].includes(normalized);
+        const isFemale = ["putri", "perempuan"].includes(normalized);
+        const badgeLabel = column.badge === "gender"
+          ? (isMale ? "L" : isFemale ? "P" : value)
+          : value;
         const tone = column.badge === "gender"
-          ? (normalized === "putra" ? "gender-putra" : normalized === "putri" ? "gender-putri" : "neutral")
+          ? (isMale ? "gender-putra" : isFemale ? "gender-putri" : "neutral")
           : getStatusTone(value);
-        return `<td><span class="record-badge record-badge-${tone}"><span class="record-badge-dot"></span>${escapeHTML(value)}</span></td>`;
+        return `<td><span class="record-badge record-badge-${tone}"><span class="record-badge-dot"></span>${escapeHTML(badgeLabel)}</span></td>`;
       }
 
       if (column.avatar || column.key === "nama") {

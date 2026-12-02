@@ -395,11 +395,18 @@
       { key: "gender", label: "J/K", badge: "gender" },
       { key: "tempat_lahir", label: "Tempat lahir" },
       { key: "tanggal_lahir", label: "Tanggal lahir" },
-      { key: "alamat", label: "Alamat" },
+      {
+        key: "alamat",
+        label: "Alamat",
+        formatValue: (record) => [
+          record.desa && `Desa ${record.desa}`,
+          record.kecamatan && `Kec. ${record.kecamatan}`,
+          record.kabupaten && `Kab. ${record.kabupaten}`,
+        ].filter(Boolean).join(", ") || record.alamat,
+      },
       { key: "nama_wali", label: "Nama wali" },
-      { key: "no_hp_wali", label: "No. HP wali" },
       { key: "tahun_masuk", label: "Tahun masuk" },
-      { key: "status", label: "Status", badge: "status" },
+      { key: "status", label: "Status", badge: "status", displayMap: { "Boyong / Alumni": "Alumni" } },
     ],
     fields: [
       { key: "id_santri", label: "ID Santri", placeholder: "Contoh: AN-26001" },

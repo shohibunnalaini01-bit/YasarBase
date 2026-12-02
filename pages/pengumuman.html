@@ -54,7 +54,16 @@
             <label class="announcement-role-choice"><input type="checkbox" name="target_roles" value="admin_diniyah"><span>Admin Diniyah Pusat</span></label>
             <label class="announcement-role-choice"><input type="checkbox" name="target_roles" value="operator_diniyah"><span>Operator Lembaga Diniyah</span></label>
           </div></fieldset>
-          <label class="dialog-field" for="announcement-content"><span>Isi Berita / Pesan</span><textarea id="announcement-content" name="isi" rows="6" required placeholder="Tulis informasi atau pengingat untuk penerima..."></textarea></label>
+          <div class="dialog-field announcement-editor-field">
+            <span id="announcement-content-label">Isi Berita / Pesan</span>
+            <div class="announcement-format-toolbar" role="toolbar" aria-label="Format teks pesan">
+              <button type="button" data-announcement-format="bold" aria-label="Tebalkan teks" title="Tebal"><strong>B</strong></button>
+              <button type="button" data-announcement-format="italic" aria-label="Miringkan teks" title="Miring"><em>I</em></button>
+              <button type="button" data-announcement-format="underline" aria-label="Garis bawahi teks" title="Garis bawah"><u>U</u></button>
+            </div>
+            <div id="announcement-content" class="announcement-editor" contenteditable="true" role="textbox" aria-labelledby="announcement-content-label" aria-multiline="true" data-placeholder="Tulis informasi atau pengingat untuk penerima..."></div>
+            <input name="isi" type="hidden">
+          </div>
           <label class="announcement-active-choice"><input id="announcement-active" name="aktif" type="checkbox" checked><span>Pengumuman aktif</span></label>
         </div>
         <p class="dialog-error" id="announcement-form-error" role="alert" hidden></p>

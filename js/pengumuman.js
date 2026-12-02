@@ -11,6 +11,7 @@
   const form = document.querySelector("#announcement-form");
   const formError = document.querySelector("#announcement-form-error");
   const saveButton = form.querySelector('button[type="submit"]');
+  const messageEditor = document.querySelector("#announcement-content");
   const records = [];
   const roleLabels = {
     all: "Semua Role",
@@ -70,7 +71,7 @@
         : '<span class="announcement-status is-inactive">Nonaktif</span>';
       const toggleLabel = record.aktif ? "Nonaktifkan" : "Aktifkan";
       return `<tr data-announcement-id="${escapeHtml(record.id)}">
-        <td><div class="announcement-table-copy"><strong>${escapeHtml(record.judul)}</strong><p>${escapeHtml(record.isi)}</p></div></td>
+        <td><div class="announcement-table-copy"><strong>${escapeHtml(record.judul)}</strong><div class="announcement-table-message">${window.sanitizeAnnouncementHtml(record.isi)}</div></div></td>
         <td><span class="announcement-category-badge category-${categoryClass}">${escapeHtml(record.kategori)}</span></td>
         <td><div class="announcement-target-list">${targetBadges || '<span class="announcement-target-badge">Belum dipilih</span>'}</div></td>
         <td><time datetime="${escapeHtml(record.created_at || "")}">${escapeHtml(formatDate(record.created_at))}</time></td>
@@ -113,7 +114,8 @@
     document.querySelector("#announcement-dialog-title").textContent = record ? "Edit Pengumuman" : "Tambah Pengumuman";
     form.elements.judul.value = record?.judul || "";
     form.elements.kategori.value = record?.kategori || "Pengingat";
-    form.elements.isi.value = record?.isi || "";
+    messageEditor.innerHTML = window.sanitizeAnnouncementHtml(record?.isi || "");
+    form.elements.isi.value = messageEditor.innerHTML;
     form.elements.aktif.checked = record ? Boolean(record.aktif) : true;
 
     const selectedTargets = Array.isArray(record?.target_roles) ? record.target_roles : [];
@@ -128,6 +130,32 @@
     formError.textContent = message;
     formError.hidden = false;
   }
+
+  document.querySelectorAll("[data-announcement-format]").forEach((button) => {
+    button.addEventListener("mousedown", (event) => event.preventDefault());
+    button.addEventListener("click", () => {
+      messageEditor.focus();
+      document.execCommand(button.dataset.announcementFormat, false);
+      form.elements.isi.value = window.sanitizeAnnouncementHtml(messageEditor.innerHTML);
+    });
+  });
+
+  messageEditor.addEventListener("input", () => {
+    form.elements.isi.value = window.sanitizeAnnouncementHtml(messageEditor.innerHTML);
+    formError.hidden = true;
+  });
+
+  messageEditor.addEventListener("paste", (event) => {
+    event.preventDefault();
+    const clipboard = event.clipboardData;
+    if (!clipboard) return;
+    const html = clipboard.getData("text/html");
+    if (html) {
+      document.execCommand("insertHTML", false, window.sanitizeAnnouncementHtml(html));
+    } else {
+      document.execCommand("insertText", false, clipboard.getData("text/plain"));
+    }
+  });
 
   form.querySelectorAll('input[name="target_roles"]').forEach((input) => {
     input.addEventListener("change", (event) => {
@@ -164,12 +192,12 @@
     const normalizedTargets = targetRoles.includes("all") ? ["all"] : targetRoles;
     const values = {
       judul: form.elements.judul.value.trim(),
-      isi: form.elements.isi.value.trim(),
+      isi: window.sanitizeAnnouncementHtml(messageEditor.innerHTML).trim(),
       kategori: form.elements.kategori.value,
       target_roles: normalizedTargets,
       aktif: form.elements.aktif.checked,
     };
-    if (!values.judul || !values.isi) {
+    if (!values.judul || !messageEditor.textContent.trim()) {
       setFormError("Judul dan isi pengumuman wajib diisi.");
       return;
     }

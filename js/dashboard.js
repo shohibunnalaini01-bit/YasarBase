@@ -319,7 +319,7 @@
       return `<article class="announcement-board-item category-${categoryClass}">
         <div class="announcement-board-item-heading"><span class="announcement-category-badge category-${categoryClass}">${escapeHtml(item.kategori || "Info Umum")}</span><time datetime="${escapeHtml(item.created_at || "")}">${escapeHtml(formattedDate)}</time></div>
         <h3>${escapeHtml(item.judul || "Pengumuman")}</h3>
-        <p class="announcement-board-message">${escapeHtml(item.isi || "")}</p>
+        <div class="announcement-board-message">${window.sanitizeAnnouncementHtml(item.isi || "")}</div>
         <div class="announcement-target-list">${targetBadges}</div>
       </article>`;
     }).join("");

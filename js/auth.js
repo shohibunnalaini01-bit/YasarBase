@@ -28,6 +28,38 @@
     penguji_alquran: ["alquran"],
   });
 
+  const ANNOUNCEMENT_ALLOWED_TAGS = new Set(["B", "STRONG", "I", "EM", "U", "BR", "P", "DIV"]);
+  const ANNOUNCEMENT_BLOCKED_TAGS = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "SVG", "MATH", "TEMPLATE", "NOSCRIPT"]);
+
+  function sanitizeAnnouncementHtml(value) {
+    const source = document.createElement("template");
+    source.innerHTML = String(value ?? "");
+    const safeContent = document.createElement("div");
+
+    function copySafeNodes(nodes, destination) {
+      nodes.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          destination.append(document.createTextNode(node.textContent));
+          return;
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE || ANNOUNCEMENT_BLOCKED_TAGS.has(node.tagName)) return;
+        if (!ANNOUNCEMENT_ALLOWED_TAGS.has(node.tagName)) {
+          copySafeNodes(node.childNodes, destination);
+          return;
+        }
+
+        const element = document.createElement(node.tagName.toLocaleLowerCase("en"));
+        destination.append(element);
+        copySafeNodes(node.childNodes, element);
+      });
+    }
+
+    copySafeNodes(source.content.childNodes, safeContent);
+    return safeContent.innerHTML;
+  }
+
+  window.sanitizeAnnouncementHtml = sanitizeAnnouncementHtml;
+
   function clearLegacySessions() {
     LEGACY_SESSION_KEYS.forEach((key) => localStorage.removeItem(key));
   }
@@ -140,8 +172,9 @@
 
           const title = document.createElement("h3");
           title.textContent = item.judul || "Pengumuman";
-          const message = document.createElement("p");
-          message.textContent = item.isi || "";
+          const message = document.createElement("div");
+          message.className = "announcement-modal-message";
+          message.innerHTML = sanitizeAnnouncementHtml(item.isi || "");
           card.append(heading, title, message);
           announcementList.append(card);
         });

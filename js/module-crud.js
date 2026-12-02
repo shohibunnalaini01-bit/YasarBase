@@ -45,10 +45,13 @@
     addButton.setAttribute("aria-label", `Tambah ${config.itemLabel}`);
     addButton.innerHTML = '<span aria-hidden="true">＋</span> Tambah';
     const canMutate = config.canMutate !== false;
+    const canAdd = config.canAdd ?? canMutate;
+    const canEdit = config.canEdit ?? canMutate;
+    const canDelete = config.canDelete ?? canMutate;
     const showDetailAction = Boolean(config.showDetailAction);
-    const hasActionColumn = canMutate || showDetailAction;
+    const hasActionColumn = canEdit || canDelete || showDetailAction;
     const readOnlyMessage = config.readOnlyMessage || "Perubahan data hanya dapat dilakukan oleh Superadmin.";
-    addButton.hidden = !canMutate;
+    addButton.hidden = !canAdd;
     const dialog = document.querySelector("#record-dialog");
     const form = document.querySelector("#record-form");
     const fieldsContainer = document.querySelector("#form-fields");
@@ -198,7 +201,7 @@
           </button>
         </div>
       `;
-      if (canMutate) tableControls.querySelector(".table-controls-row").append(addButton);
+      if (canAdd) tableControls.querySelector(".table-controls-row").append(addButton);
     }
 
     function renderPagination(filtered, totalPages) {
@@ -299,7 +302,7 @@
       if (!pageRecords.length) {
         const message = records.length
           ? "Pencarian tidak menemukan data."
-          : (canMutate ? "Belum ada data. Tambahkan data pertama untuk memulai." : "Data belum tersedia.");
+          : (canAdd ? "Belum ada data. Tambahkan data pertama untuk memulai." : "Data belum tersedia.");
         tableBody.innerHTML = `<tr><td class="empty-state" colspan="${tableColumns.length + (hasActionColumn ? 1 : 0)}">${message}</td></tr>`;
       } else {
         tableBody.innerHTML = pageRecords.map((record) => `
@@ -309,10 +312,12 @@
               ${showDetailAction ? `<button class="row-action" type="button" data-action="detail" aria-label="Lihat profil ${escapeHTML(config.itemLabel)}" title="Detail / Profil">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>` : ""}
-              ${canMutate ? `
+              ${canEdit ? `
               <button class="row-action" type="button" data-action="edit" aria-label="Ubah data" title="Ubah data">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="m16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
               </button>
+              ` : ""}
+              ${canDelete ? `
               <button class="row-action row-action-delete" type="button" data-action="delete" aria-label="Hapus data" title="${escapeHTML(config.preventDelete?.(record) || "Hapus data")}"${config.preventDelete?.(record) ? " disabled" : ""}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>
               </button>
@@ -334,7 +339,7 @@
     }
 
     async function openDialog(record = null) {
-      if (!canMutate) {
+      if (record ? !canEdit : !canAdd) {
         window.showToast("warning", "Aksi tidak diizinkan", readOnlyMessage);
         return;
       }
@@ -470,7 +475,7 @@
       }
 
       if (actionButton.dataset.action === "edit") {
-        if (!canMutate) {
+        if (!canEdit) {
           window.showToast("warning", "Aksi tidak diizinkan", readOnlyMessage);
           return;
         }
@@ -479,7 +484,7 @@
       }
 
       if (actionButton.dataset.action === "delete") {
-        if (!canMutate) {
+        if (!canDelete) {
           window.showToast("warning", "Aksi tidak diizinkan", readOnlyMessage);
           return;
         }
@@ -534,7 +539,7 @@
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!canMutate) {
+      if (editingId ? !canEdit : !canAdd) {
         window.showToast("warning", "Aksi tidak diizinkan", readOnlyMessage);
         return;
       }

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174b3a">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>Perizinan — Pondok Pesantren Al Anwar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body data-page="perizinan" data-auth="protected" data-current-page="perizinan" data-app-root="../">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img class="sidebar-logo" src="../assets/logo.png" alt="Logo Pondok Pesantren Al Anwar">
+          <div class="sidebar-brand-name"><strong>AL ANWAR</strong><span>Patereman · Modung · Bangkalan</span></div>
+          <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Tutup menu">×</button>
+        </div>
+        <nav class="side-navigation" aria-label="Navigasi dashboard">
+          <span class="nav-group-title">MENU UTAMA</span>
+          <a class="nav-link" data-nav="dashboard" href="../dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a>
+          <span class="nav-group-title">MASTER</span>
+          <a class="nav-link" data-nav="santri" href="santri.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.3 2.5-5 6-5s5.5 1.7 6 5"/></svg><span>Data Santri</span></a>
+          <a class="nav-link" data-nav="pengurus" href="pengurus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2M20 8v6M23 11h-6"/></svg><span>Data Pengurus</span></a>
+          <span class="nav-group-title">KEPESANTRENAN</span>
+          <a class="nav-link" data-nav="kamar" href="kamar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13M3 15h18M7 10h3v3H7z"/></svg><span>Data Kamar</span></a>
+          <a class="nav-link" data-nav="alquran" href="alquran.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>Al-Qur'an</span></a>
+          <span class="nav-group-title">SEKOLAH</span>
+          <a class="nav-link" data-nav="formal" href="formal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><span>Sekolah Formal</span></a>
+          <a class="nav-link" data-nav="diniyah" href="diniyah.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 1 3 17.5zM3 17.5A2.5 2.5 0 0 1 5.5 15H20"/></svg><span>Sekolah Diniyah</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user"><span class="user-avatar">A</span><span class="sidebar-user-copy"><strong data-user-name>Pengguna</strong><small data-user-role>Pengguna</small></span></div>
+          <button class="logout-button" type="button" data-logout><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Keluar</button>
+        </div>
+      </aside>
+      <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Tutup menu"></button>
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="breadcrumb"><span>Al Anwar</span><span class="breadcrumb-separator">/</span><strong>Perizinan</strong></div></div>
+          <div class="topbar-actions"><span class="current-date" data-current-date></span><span class="academic-year">TA 1447–1448 H</span><button class="topbar-avatar" type="button" data-user-menu-toggle aria-expanded="false" aria-label="Buka menu akun">A</button></div>
+        </header>
+        <main class="dashboard-content">
+          <section class="page-heading"><p class="eyebrow">KEPESANTRENAN</p><h1>Perizinan Pulang Santri</h1><p class="muted">Kelola jenis kepulangan dan pantau status perizinan santri.</p></section>
+          <section class="content-card permission-card">
+            <nav class="permission-tabs" role="tablist" aria-label="Data perizinan">
+              <button class="permission-tab is-active" id="permission-tab-records" type="button" role="tab" aria-selected="true" aria-controls="permission-panel-records" data-permission-tab="records">Data Perizinan Santri</button>
+              <button class="permission-tab" id="permission-tab-types" type="button" role="tab" aria-selected="false" aria-controls="permission-panel-types" data-permission-tab="types">Master Jenis Pulang</button>
+            </nav>
+            <section class="permission-panel" id="permission-panel-records" role="tabpanel" aria-labelledby="permission-tab-records">
+              <form class="permission-form" id="permission-form">
+                <input type="hidden" name="id">
+                <div class="permission-form-heading"><div><h2 id="permission-form-title">Tambah Perizinan</h2><p>Pilih santri dan atur tanggal izin pulang.</p></div></div>
+                <div class="permission-fields">
+                  <label class="dialog-field" for="permission-student"><span>Santri</span><select id="permission-student" name="santri_id" required><option value="">Memuat daftar santri...</option></select></label>
+                  <label class="dialog-field" for="permission-type"><span>Jenis Pulang</span><select id="permission-type" name="jenis_id" required><option value="">Pilih jenis pulang</option></select></label>
+                  <label class="dialog-field" for="permission-start-date"><span>Mulai Pulang</span><input id="permission-start-date" name="tanggal_pulang" type="date" required></label>
+                  <label class="permission-sick-option"><input id="permission-until-recovered" name="sampai_sembuh" type="checkbox"><span>Sampai Sembuh (Belum Ditentukan)</span></label>
+                  <label class="dialog-field" id="permission-duration-field" for="permission-duration"><span>Berapa Hari</span><input id="permission-duration" name="jumlah_hari" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 3"></label>
+                  <div class="permission-return-preview"><span>Hari &amp; Tanggal Kembali</span><strong id="permission-return-date">Pilih tanggal pulang dan lama izin</strong></div>
+                  <label class="dialog-field" for="permission-status"><span>Status Izin</span><select id="permission-status" name="status_izin" required><option>Sedang Pulang</option><option>Sudah Kembali</option><option>Terlambat</option></select></label>
+                  <label class="dialog-field permission-notes" for="permission-notes"><span>Keterangan</span><textarea id="permission-notes" name="keterangan" rows="2" placeholder="Keterangan tambahan (opsional)"></textarea></label>
+                </div>
+                <p class="permission-form-error" id="permission-form-error" role="alert" hidden></p>
+                <div class="permission-form-actions"><button class="button-secondary" id="cancel-permission-edit" type="button" hidden>Batal Edit</button><button class="button-primary" type="submit">Simpan Perizinan</button></div>
+              </form>
+              <div class="permission-list-heading"><div><h2>Rekap Perizinan</h2><p id="permission-count" aria-live="polite">Memuat data...</p></div>
+                <div class="permission-filters" role="group" aria-label="Filter status perizinan">
+                  <button class="permission-filter is-active" type="button" data-permission-filter="Semua">Semua</button>
+                  <button class="permission-filter" type="button" data-permission-filter="Sedang Pulang">Sedang Pulang</button>
+                  <button class="permission-filter" type="button" data-permission-filter="Sudah Kembali">Sudah Kembali</button>
+                  <button class="permission-filter" type="button" data-permission-filter="Terlambat">Terlambat</button>
+                </div>
+              </div>
+              <div class="table-scroll"><table class="permission-table" aria-label="Rekap perizinan santri"><thead><tr><th>Santri</th><th>Jenis Pulang</th><th>Mulai Pulang</th><th>Lama Izin</th><th>Tanggal Kembali</th><th>Status</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="permission-table-body"><tr><td class="empty-state" colspan="8">Memuat data perizinan...</td></tr></tbody></table></div>
+            </section>
+            <section class="permission-panel" id="permission-panel-types" role="tabpanel" aria-labelledby="permission-tab-types" hidden>
+              <form class="permission-form permission-type-form" id="permission-type-form">
+                <input type="hidden" name="id">
+                <div class="permission-form-heading"><div><h2 id="permission-type-form-title">Tambah Jenis Pulang</h2><p>Kode jenis dibuat otomatis.</p></div></div>
+                <div class="permission-type-fields">
+                  <label class="dialog-field" for="permission-type-code"><span>Kode Jenis</span><input id="permission-type-code" name="kode_jenis" type="text" readonly></label>
+                  <label class="dialog-field" for="permission-type-name"><span>Nama Jenis</span><input id="permission-type-name" name="nama_jenis" type="text" maxlength="120" required placeholder="Contoh: Pulang Sakit"></label>
+                  <label class="dialog-field permission-notes" for="permission-type-notes"><span>Keterangan</span><textarea id="permission-type-notes" name="keterangan" rows="2" placeholder="Keterangan jenis pulang (opsional)"></textarea></label>
+                </div>
+                <p class="permission-form-error" id="permission-type-form-error" role="alert" hidden></p>
+                <div class="permission-form-actions"><button class="button-secondary" id="cancel-permission-type-edit" type="button" hidden>Batal Edit</button><button class="button-primary" type="submit">Simpan Jenis Pulang</button></div>
+              </form>
+              <div class="permission-list-heading"><div><h2>Daftar Jenis Pulang</h2><p id="permission-type-count" aria-live="polite">Memuat data...</p></div></div>
+              <div class="table-scroll"><table class="permission-table permission-type-table" aria-label="Daftar jenis pulang"><thead><tr><th>Kode</th><th>Nama Jenis</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="permission-type-table-body"><tr><td class="empty-state" colspan="4">Memuat jenis pulang...</td></tr></tbody></table></div>
+            </section>
+          </section>
+          <footer class="dashboard-footer"><span>PONDOK PESANTREN AL ANWAR</span><span>Menuntut ilmu · Menjaga adab · Mengharap berkah</span></footer>
+        </main>
+      </div>
+    </div>
+    <script src="../js/toast.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase-config.js"></script><script src="../js/auth.js"></script><script src="../js/perizinan.js"></script><script src="../js/transition.js"></script>
+  </body>
+</html>

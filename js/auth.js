@@ -18,8 +18,8 @@
     penguji_alquran: "Penguji Al-Qur'an",
   });
   const ROLE_MENU_ACCESS = Object.freeze({
-    superadmin: ["dashboard", "santri", "pengurus", "kamar", "alquran", "formal", "diniyah", "users", "pengumuman"],
-    admin_kepesantrenan: ["dashboard", "santri", "kamar"],
+    superadmin: ["dashboard", "santri", "pengurus", "kamar", "alquran", "perizinan", "formal", "diniyah", "users", "pengumuman"],
+    admin_kepesantrenan: ["dashboard", "santri", "kamar", "perizinan"],
     admin_formal: ["dashboard", "santri", "formal"],
     operator_formal: ["santri", "formal"],
     admin_diniyah: ["dashboard", "santri", "diniyah"],
@@ -366,6 +366,14 @@
 
     const currentPage = document.body.dataset.currentPage;
     const sideNavigation = document.querySelector(".side-navigation");
+    if (sideNavigation) {
+      const permissionLink = document.createElement("a");
+      permissionLink.className = "nav-link";
+      permissionLink.dataset.nav = "perizinan";
+      permissionLink.href = `${appRoot}pages/perizinan.html`;
+      permissionLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H4V3h4Z"/><path d="M8 12h8M8 16h5M15 3v5h5"/></svg><span>Perizinan</span>';
+      sideNavigation.querySelector('[data-nav="alquran"]')?.after(permissionLink);
+    }
     if (role === "superadmin" && sideNavigation) {
       const settingsHeading = document.createElement("span");
       settingsHeading.className = "nav-group-title";

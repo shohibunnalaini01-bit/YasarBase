@@ -1,6 +1,7 @@
 (() => {
   const PORTAL_TRANSITION_KEY = "al-anwar-portal-transition";
   const SESSION_STORAGE_KEY = "al-anwar-user-session";
+  const LEGACY_SESSION_KEYS = [SESSION_STORAGE_KEY, "yasar_user", "currentUser", "user"];
   const appRoot = document.body.dataset.appRoot || "./";
   const authPage = document.body.dataset.auth;
   const supabase = window.portalSupabaseClient;
@@ -26,6 +27,13 @@
     admin_alquran: ["dashboard", "santri", "alquran"],
     penguji_alquran: ["alquran"],
   });
+
+  function clearLegacySessions() {
+    LEGACY_SESSION_KEYS.forEach((key) => localStorage.removeItem(key));
+  }
+
+  clearLegacySessions();
+  if (authPage === "guest") sessionStorage.clear();
 
   function updateCurrentDate() {
     const formattedDate = new Intl.DateTimeFormat("id-ID", {
@@ -178,7 +186,7 @@
 
   function getSavedSession() {
     try {
-      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
       const session = raw ? JSON.parse(raw) : null;
       return session && typeof session === "object" && !Array.isArray(session) ? session : null;
     } catch {
@@ -243,7 +251,7 @@
       const role = getRole(user);
       if (!role) throw new Error("Role akun belum dikonfigurasi.");
 
-      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ ...user, role }));
+      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ ...user, role }));
       sessionStorage.setItem(PORTAL_TRANSITION_KEY, "1");
       loginTransitionStarted = true;
       window.location.replace(getRoleHome(role));
@@ -261,16 +269,11 @@
       window.location.replace(`${appRoot}index.html`);
       return;
     }
-    if (authPage === "guest" && session) {
-      window.location.replace(getRoleHome(getRole(session)));
-      return;
-    }
-
     const role = session ? getRole(session) : "";
     if (authPage === "protected") {
       if (session.role !== role) {
         session = { ...session, role };
-        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+        sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
       }
 
       const allowedPages = ROLE_MENU_ACCESS[role] || ["dashboard"];
@@ -380,7 +383,8 @@
     document.querySelectorAll("[data-logout]").forEach((button) => {
       button.addEventListener("click", () => {
         button.disabled = true;
-        localStorage.removeItem(SESSION_STORAGE_KEY);
+        sessionStorage.clear();
+        clearLegacySessions();
         window.location.replace(`${appRoot}index.html`);
       });
     });

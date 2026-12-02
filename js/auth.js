@@ -105,6 +105,101 @@
     if (window.showToast) window.showToast("error", title, error.message);
   }
 
+  async function loadLoginStatistics() {
+    const root = document.querySelector("[data-login-stats]");
+    if (!root || !supabase) return;
+    const numberFormat = new Intl.NumberFormat("id-ID");
+
+    const setText = (selector, value) => {
+      const element = root.querySelector(selector);
+      if (element) element.textContent = value;
+    };
+    const setEmpty = (selector, message) => {
+      const list = root.querySelector(selector);
+      if (!list) return;
+      list.innerHTML = "";
+      const item = document.createElement("li");
+      item.className = "stat-glass-empty";
+      item.textContent = message;
+      list.append(item);
+    };
+    const renderList = (selector, items) => {
+      const list = root.querySelector(selector);
+      if (!list) return;
+      list.innerHTML = "";
+      if (!items.length) {
+        setEmpty(selector, "Belum ada data");
+        return;
+      }
+      items.forEach(({ name, count }) => {
+        const row = document.createElement("li");
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "stat-list-name";
+        nameSpan.textContent = name;
+        const countSpan = document.createElement("span");
+        countSpan.className = "stat-list-count";
+        countSpan.textContent = `${numberFormat.format(count)} Murid`;
+        row.append(nameSpan, countSpan);
+        list.append(row);
+      });
+    };
+
+    try {
+      const { data, error } = await supabase.from("santri").select("jenis_kelamin");
+      if (error) throw error;
+      const rows = data || [];
+      const banin = rows.filter((row) => String(row.jenis_kelamin || "").trim().toLowerCase() === "putra").length;
+      const banat = rows.filter((row) => String(row.jenis_kelamin || "").trim().toLowerCase() === "putri").length;
+      setText("[data-stat-santri-total]", numberFormat.format(rows.length));
+      setText("[data-stat-banin]", numberFormat.format(banin));
+      setText("[data-stat-banat]", numberFormat.format(banat));
+    } catch {
+      setText("[data-stat-santri-total]", "—");
+      setText("[data-stat-banin]", "—");
+      setText("[data-stat-banat]", "—");
+    }
+
+    try {
+      const [lembagaResult, siswaResult] = await Promise.all([
+        supabase.from("formal_lembaga").select("id, nama_lembaga, status").eq("status", "aktif"),
+        supabase.from("formal_siswa").select("id, lembaga_id, status").eq("status", "aktif"),
+      ]);
+      if (lembagaResult.error) throw lembagaResult.error;
+      if (siswaResult.error) throw siswaResult.error;
+      const counts = new Map();
+      (siswaResult.data || []).forEach((siswa) => {
+        counts.set(siswa.lembaga_id, (counts.get(siswa.lembaga_id) || 0) + 1);
+      });
+      const items = (lembagaResult.data || []).map((lembaga) => ({
+        name: lembaga.nama_lembaga || "Lembaga",
+        count: counts.get(lembaga.id) || 0,
+      }));
+      renderList("[data-stat-formal]", items);
+    } catch {
+      setEmpty("[data-stat-formal]", "Gagal memuat data");
+    }
+
+    try {
+      const [lembagaResult, siswaResult] = await Promise.all([
+        supabase.from("diniyah_lembaga").select("id, nama_lembaga, status").eq("status", "aktif"),
+        supabase.from("diniyah_siswa").select("id, lembaga_id, status").eq("status", "aktif"),
+      ]);
+      if (lembagaResult.error) throw lembagaResult.error;
+      if (siswaResult.error) throw siswaResult.error;
+      const counts = new Map();
+      (siswaResult.data || []).forEach((siswa) => {
+        counts.set(siswa.lembaga_id, (counts.get(siswa.lembaga_id) || 0) + 1);
+      });
+      const items = (lembagaResult.data || []).map((lembaga) => ({
+        name: lembaga.nama_lembaga || "Lembaga",
+        count: counts.get(lembaga.id) || 0,
+      }));
+      renderList("[data-stat-diniyah]", items);
+    } catch {
+      setEmpty("[data-stat-diniyah]", "Gagal memuat data");
+    }
+  }
+
   let announcementModalOpen = false;
   let announcementModalRequest = 0;
 
@@ -255,6 +350,8 @@
     event.currentTarget.textContent = showPassword ? "Sembunyikan" : "Lihat";
     event.currentTarget.setAttribute("aria-label", showPassword ? "Sembunyikan password" : "Tampilkan password");
   });
+
+  if (authPage === "guest") loadLoginStatistics();
 
   loginForm?.addEventListener("submit", async (event) => {
     event.preventDefault();

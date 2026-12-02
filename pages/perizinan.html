@@ -55,7 +55,11 @@
                 <input type="hidden" name="id">
                 <div class="permission-form-heading"><div><h2 id="permission-form-title">Tambah Perizinan</h2><p>Pilih santri dan atur tanggal izin pulang.</p></div></div>
                 <div class="permission-fields">
-                  <label class="dialog-field" for="permission-student"><span>Santri</span><select id="permission-student" name="santri_id" required><option value="">Memuat daftar santri...</option></select></label>
+                  <div class="permission-student-picker">
+                    <label class="dialog-field" for="permission-student-search"><span>Santri</span><input id="permission-student-search" type="text" placeholder="Ketik nama atau ID santri..." role="combobox" aria-autocomplete="list" aria-controls="permission-student-suggestions" aria-expanded="false" autocomplete="off" required></label>
+                    <input id="permission-student" name="santri_id" type="hidden">
+                    <div class="permission-student-suggestions" id="permission-student-suggestions" role="listbox" aria-label="Rekomendasi santri" hidden></div>
+                  </div>
                   <label class="dialog-field" for="permission-type"><span>Jenis Pulang</span><select id="permission-type" name="jenis_id" required><option value="">Pilih jenis pulang</option></select></label>
                   <label class="dialog-field" for="permission-start-date"><span>Mulai Pulang</span><input id="permission-start-date" name="tanggal_pulang" type="date" required></label>
                   <label class="permission-sick-option"><input id="permission-until-recovered" name="sampai_sembuh" type="checkbox"><span>Sampai Sembuh (Belum Ditentukan)</span></label>

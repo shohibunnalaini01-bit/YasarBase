@@ -7,7 +7,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; font-size: 14.5px; line-height: 1.5; }
+body { margin: 0; min-width: 320px; min-height: 100vh; font-size: 15px; line-height: 1.5; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
@@ -2179,3 +2179,47 @@ body[data-page="santri"] .table-actions-heading, body[data-page="santri"] .table
   .permission-filters { gap: 5px; }
   .permission-filter { min-height: 28px; padding: 0 8px; font-size: 9px; }
 }
+
+body { font-size: 15px; }
+.permission-student-picker { position: relative; min-width: 0; }
+.permission-student-picker .dialog-field { display: block; }
+.permission-student-suggestions {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid #dce5dd;
+  border-radius: 0 0 8px 8px;
+  background: #fff;
+  box-shadow: 0 12px 24px #174b3a1a;
+}
+.permission-student-suggestion { display: grid; width: 100%; gap: 2px; padding: 10px 12px; border: 0; border-bottom: 1px solid #eef2ef; color: #334639; background: #fff; text-align: left; }
+.permission-student-suggestion:hover, .permission-student-suggestion:focus-visible { outline: 0; background: #edf7ef; }
+.permission-student-suggestion strong { font-size: 15px; font-weight: 700; }
+.permission-student-suggestion small, .permission-student-no-results { margin: 0; color: #748278; font-size: 13.5px; }
+.permission-student-no-results { padding: 12px; }
+
+body form label, body input, body select, body textarea { font-size: 15px; }
+main.dashboard-content :is(p, label, input, select, textarea, button, th, td, li, dt, dd) { font-size: 15px; }
+main.dashboard-content form label > span,
+main.dashboard-content .permission-fields .dialog-field > span,
+main.dashboard-content .permission-type-fields .dialog-field > span { font-size: 15px; }
+main.dashboard-content .content-card h2, main.dashboard-content .table-title h2 { font-size: 18px; }
+main.dashboard-content .content-card h3 { font-size: 17px; }
+main.dashboard-content .muted,
+main.dashboard-content .eyebrow,
+main.dashboard-content .summary-card-top,
+main.dashboard-content .summary-card > small,
+main.dashboard-content .card-date,
+main.dashboard-content .table-title p,
+main.dashboard-content .module-count small,
+main.dashboard-content .permission-form-heading p,
+main.dashboard-content .permission-list-heading p,
+main.dashboard-content .permission-return-preview span,
+main.dashboard-content td small { font-size: 13.5px; }
+main.dashboard-content .permission-status,
+main.dashboard-content .permission-recovery-badge,
+main.dashboard-content .permission-code { font-size: 13.5px; }

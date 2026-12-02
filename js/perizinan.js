@@ -12,6 +12,8 @@
   const permissionError = document.querySelector("#permission-form-error");
   const permissionTypeError = document.querySelector("#permission-type-form-error");
   const studentSelect = document.querySelector("#permission-student");
+  const studentSearchInput = document.querySelector("#permission-student-search");
+  const studentSuggestions = document.querySelector("#permission-student-suggestions");
   const typeSelect = document.querySelector("#permission-type");
   const startDateInput = document.querySelector("#permission-start-date");
   const durationInput = document.querySelector("#permission-duration");
@@ -86,11 +88,42 @@
     if (selectedId) typeSelect.value = selectedId;
   }
 
-  function renderStudentOptions(selectedId = "") {
-    studentSelect.innerHTML = `<option value="">Pilih santri</option>${students.map((student) =>
-      `<option value="${escapeHtml(student.id)}">${escapeHtml(student.id_santri || "Tanpa ID")} - ${escapeHtml(student.nama || "Tanpa nama")}</option>`,
-    ).join("")}`;
-    if (selectedId) studentSelect.value = selectedId;
+  function hideStudentSuggestions() {
+    studentSuggestions.hidden = true;
+    studentSearchInput.setAttribute("aria-expanded", "false");
+  }
+
+  function renderStudentSuggestions() {
+    if (studentSelect.value) {
+      hideStudentSuggestions();
+      return;
+    }
+    const query = studentSearchInput.value.trim().toLocaleLowerCase("id");
+    if (!query) {
+      hideStudentSuggestions();
+      return;
+    }
+
+    const matches = students.filter((student) =>
+      [student.nama, student.id_santri]
+        .some((value) => String(value || "").toLocaleLowerCase("id").includes(query)),
+    ).slice(0, 8);
+
+    studentSuggestions.innerHTML = matches.length
+      ? matches.map((student) => `<button class="permission-student-suggestion" type="button" role="option" data-student-id="${escapeHtml(student.id)}">
+          <strong>${escapeHtml(student.nama || "Tanpa nama")}</strong>
+          <small>${escapeHtml(student.id_santri || "Tanpa ID")}</small>
+        </button>`).join("")
+      : '<p class="permission-student-no-results" role="option" aria-disabled="true">Santri tidak ditemukan</p>';
+    studentSuggestions.hidden = false;
+    studentSearchInput.setAttribute("aria-expanded", "true");
+  }
+
+  function selectStudent(student) {
+    studentSelect.value = student.id;
+    studentSearchInput.value = `${student.id_santri || "Tanpa ID"} - ${student.nama || "Tanpa nama"}`;
+    studentSearchInput.setCustomValidity("");
+    hideStudentSuggestions();
   }
 
   function renderTypes() {
@@ -174,7 +207,7 @@
     students.splice(0, students.length, ...(studentsResult.data || []));
     records.splice(0, records.length, ...(recordsResult.data || []));
     renderTypeOptions(typeSelect.value);
-    renderStudentOptions(studentSelect.value);
+    if (!studentSelect.value && studentSearchInput.value.trim()) renderStudentSuggestions();
     renderTypes();
     renderRecords();
     if (!permissionTypeForm.elements.namedItem("id").value) {
@@ -198,6 +231,10 @@
   function resetPermissionForm() {
     permissionForm.reset();
     permissionForm.elements.namedItem("id").value = "";
+    studentSelect.value = "";
+    studentSearchInput.value = "";
+    studentSearchInput.setCustomValidity("");
+    hideStudentSuggestions();
     startDateInput.value = localDateValue();
     untilRecoveredInput.checked = false;
     document.querySelector("#permission-form-title").textContent = "Tambah Perizinan";
@@ -208,7 +245,12 @@
 
   function editPermission(record) {
     permissionForm.elements.namedItem("id").value = record.id;
-    studentSelect.value = record.santri_id;
+    const student = students.find((item) => String(item.id) === String(record.santri_id));
+    if (student) selectStudent(student);
+    else {
+      studentSelect.value = record.santri_id;
+      studentSearchInput.value = record.santri_id;
+    }
     typeSelect.value = record.jenis_id;
     startDateInput.value = record.tanggal_pulang || localDateValue();
     const untilRecovered = record.jumlah_hari === null || record.jumlah_hari === undefined
@@ -273,6 +315,37 @@
     untilRecoveredInput.checked = Boolean(selectedType?.nama_jenis?.toLocaleLowerCase("id").includes("sakit"));
     refreshReturnPreview();
   });
+  studentSearchInput.addEventListener("input", () => {
+    studentSelect.value = "";
+    studentSearchInput.setCustomValidity("Pilih santri dari daftar rekomendasi.");
+    renderStudentSuggestions();
+  });
+  studentSearchInput.addEventListener("focus", renderStudentSuggestions);
+  studentSearchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      hideStudentSuggestions();
+      return;
+    }
+    if (event.key === "ArrowDown" && !studentSuggestions.hidden) {
+      event.preventDefault();
+      studentSuggestions.querySelector("button")?.focus();
+    }
+  });
+  studentSuggestions.addEventListener("click", (event) => {
+    const option = event.target.closest("[data-student-id]");
+    if (!option) return;
+    const student = students.find((item) => String(item.id) === option.dataset.studentId);
+    if (student) selectStudent(student);
+  });
+  studentSuggestions.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      hideStudentSuggestions();
+      studentSearchInput.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".permission-student-picker")) hideStudentSuggestions();
+  });
   untilRecoveredInput.addEventListener("change", refreshReturnPreview);
   startDateInput.addEventListener("input", refreshReturnPreview);
   durationInput.addEventListener("input", refreshReturnPreview);
@@ -282,6 +355,9 @@
   permissionForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     permissionError.hidden = true;
+    studentSearchInput.setCustomValidity(
+      studentSelect.value ? "" : "Pilih santri dari daftar rekomendasi.",
+    );
     if (saving || !permissionForm.reportValidity()) return;
 
     const id = permissionForm.elements.namedItem("id").value;
@@ -427,7 +503,6 @@
   });
 
   typeSelect.innerHTML = '<option value="">Memuat jenis pulang...</option>';
-  studentSelect.innerHTML = '<option value="">Memuat daftar santri...</option>';
   resetPermissionForm();
   resetTypeForm();
   loadData().catch((error) => {

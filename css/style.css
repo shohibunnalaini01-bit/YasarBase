@@ -2045,6 +2045,7 @@ input[readonly] {
 .santri-profile-card { min-width: 0; padding: 15px; border: 1px solid #e6eeea; border-radius: 13px; background: #fbfdfc; }
 .santri-profile-card h3 { margin: 0 0 7px; color: #047857; font-size: 13px; font-weight: 800; }
 .santri-profile-card-fields { margin: 0; }
+.santri-profile-empty { margin: 8px 0 2px; color: #94a3b8; font-size: 12px; font-weight: 500; }
 .santri-profile-card-fields .santri-profile-field { grid-template-columns: minmax(82px, 1fr) 8px minmax(0, 1.2fr); gap: 4px; padding: 7px 0; }
 .santri-profile-card-fields .santri-profile-field dt, .santri-profile-card-fields .santri-profile-field dd { font-size: 11px; }
 .santri-profile-load-error { margin: 8px 0 0; color: #b91c1c; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }

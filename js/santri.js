@@ -64,12 +64,23 @@
     const card = appendProfileCard(title, [["Status", "Memuat data..."]]);
     try {
       const entries = await loadEntries();
-      card.querySelector(".santri-profile-card-fields").replaceChildren();
+      const details = card.querySelector(".santri-profile-card-fields");
+      details.replaceChildren();
       if (!entries) {
-        appendProfileField(card.querySelector(".santri-profile-card-fields"), "Informasi", emptyText);
+        const message = document.createElement("p");
+        message.className = "santri-profile-empty";
+        message.textContent = emptyText;
+        details.append(message);
         return;
       }
-      entries.forEach(([label, value]) => appendProfileField(card.querySelector(".santri-profile-card-fields"), label, value));
+      if (!entries.length) {
+        const message = document.createElement("p");
+        message.className = "santri-profile-empty";
+        message.textContent = "Belum ada data";
+        details.append(message);
+        return;
+      }
+      entries.forEach(([label, value]) => appendProfileField(details, label, value));
     } catch (error) {
       setProfileCardError(card, error);
     }
@@ -79,7 +90,7 @@
     const membership = await fetchProfileRows("kamar_anggota", { santri_id: studentId });
     if (!membership) return null;
     const room = await fetchRelatedRow("kamar", membership.kamar_id);
-    if (!room) return [["Kamar Asrama", "Data kamar tidak ditemukan"]];
+    if (!room) return [];
     return [["Nama kamar", room.nama_kamar], ["Kode kamar", room.kode_kamar]];
   }
 
@@ -87,7 +98,7 @@
     const assignment = await fetchProfileRows("pengurus", { santri_id: studentId });
     if (!assignment) return null;
     const position = await fetchRelatedRow("jabatan", assignment.jabatan_id);
-    if (!position) return [["Jabatan", "Data jabatan tidak ditemukan"], ["Divisi", assignment.divisi]];
+    if (!position) return [];
     return [
       ["Nama jabatan", position.nama_jabatan],
       ["Divisi", position.divisi || position.nama_divisi || assignment.divisi],
@@ -98,7 +109,7 @@
     const membership = await fetchProfileRows("alquran_anggota", { santri_id: studentId });
     if (!membership) return null;
     const majlis = await fetchRelatedRow("alquran_majlis", membership.majlis_id);
-    if (!majlis) return [["Majlis", "Data majlis tidak ditemukan"]];
+    if (!majlis) return [];
     const [muallim, exam] = await Promise.all([
       fetchRelatedRow("santri", majlis.muallim_santri_id),
       fetchProfileRows("alquran_ujian", { santri_id: studentId }, "tanggal_ujian"),
@@ -121,8 +132,8 @@
     ];
   }
 
-  async function loadSchoolProfile(table, studentCode) {
-    const enrollment = await fetchProfileRows(table, { santri_id: studentCode });
+  async function loadSchoolProfile(table, studentId) {
+    const enrollment = await fetchProfileRows(table, { santri_id: studentId });
     if (!enrollment) return null;
     const institutionTable = table === "formal_siswa" ? "formal_lembaga" : "diniyah_lembaga";
     const classTable = table === "formal_siswa" ? "formal_rombel" : "diniyah_rombel";
@@ -130,6 +141,7 @@
       fetchRelatedRow(institutionTable, enrollment.lembaga_id),
       fetchRelatedRow(classTable, enrollment.rombel_id),
     ]);
+    if (!institution && !classroom) return [];
     return [
       ["Nama lembaga", institution?.nama_lembaga],
       ["Jenjang", institution?.jenjang],
@@ -163,11 +175,11 @@
     profileDialog.querySelector('[data-profile-tab="identity"]').click();
     profileDialog.showModal();
     await Promise.all([
-      loadProfileCard("Kamar Asrama", () => loadRoomProfile(record.id), "Belum masuk kamar"),
-      loadProfileCard("Kepengurusan", () => loadLeadershipProfile(record.id), "Belum terdaftar sebagai pengurus"),
-      loadProfileCard("Program Al-Qur'an", () => loadQuranProfile(record.id), "Belum terdaftar di majlis Al-Qur'an"),
-      loadProfileCard("Sekolah Formal", () => loadSchoolProfile("formal_siswa", record.id_santri), "Belum terdaftar di sekolah formal"),
-      loadProfileCard("Sekolah Diniyah", () => loadSchoolProfile("diniyah_siswa", record.id_santri), "Belum terdaftar di sekolah diniyah"),
+      loadProfileCard("Kamar Asrama", () => loadRoomProfile(record.id), "Belum terdaftar di Kamar Asrama"),
+      loadProfileCard("Kepengurusan", () => loadLeadershipProfile(record.id), "Belum terdaftar di Kepengurusan"),
+      loadProfileCard("Program Al-Qur'an", () => loadQuranProfile(record.id), "Belum terdaftar di Program Al-Qur'an"),
+      loadProfileCard("Sekolah Formal", () => loadSchoolProfile("formal_siswa", record.id), "Belum terdaftar di Sekolah Formal"),
+      loadProfileCard("Sekolah Diniyah", () => loadSchoolProfile("diniyah_siswa", record.id), "Belum terdaftar di Sekolah Diniyah"),
     ]);
   }
 

@@ -145,12 +145,14 @@
     };
 
     try {
-      const { data, error } = await supabase.from("santri").select("jenis_kelamin");
+      const { data, error } = await supabase.from("santri").select("*");
       if (error) throw error;
       const rows = data || [];
-      const banin = rows.filter((row) => String(row.jenis_kelamin || "").trim().toLowerCase() === "putra").length;
-      const banat = rows.filter((row) => String(row.jenis_kelamin || "").trim().toLowerCase() === "putri").length;
-      setText("[data-stat-santri-total]", numberFormat.format(rows.length));
+      const activeRows = rows.filter((row) => String(row.status || "").trim().toLowerCase() === "aktif");
+      const genderOf = (row) => String(row.gender ?? row.jenis_kelamin ?? "").trim().toLowerCase();
+      const banin = activeRows.filter((row) => genderOf(row) === "putra" || genderOf(row) === "banin").length;
+      const banat = activeRows.filter((row) => genderOf(row) === "putri" || genderOf(row) === "banat").length;
+      setText("[data-stat-santri-total]", numberFormat.format(activeRows.length));
       setText("[data-stat-banin]", numberFormat.format(banin));
       setText("[data-stat-banat]", numberFormat.format(banat));
     } catch {
@@ -161,40 +163,48 @@
 
     try {
       const [lembagaResult, siswaResult] = await Promise.all([
-        supabase.from("formal_lembaga").select("id, nama_lembaga, status").eq("status", "aktif"),
-        supabase.from("formal_siswa").select("id, lembaga_id, status").eq("status", "aktif"),
+        supabase.from("formal_lembaga").select("*"),
+        supabase.from("formal_siswa").select("*"),
       ]);
       if (lembagaResult.error) throw lembagaResult.error;
       if (siswaResult.error) throw siswaResult.error;
-      const counts = new Map();
-      (siswaResult.data || []).forEach((siswa) => {
-        counts.set(siswa.lembaga_id, (counts.get(siswa.lembaga_id) || 0) + 1);
-      });
-      const items = (lembagaResult.data || []).map((lembaga) => ({
-        name: lembaga.nama_lembaga || "Lembaga",
-        count: counts.get(lembaga.id) || 0,
-      }));
-      renderList("[data-stat-formal]", items);
+      if (!(lembagaResult.data || []).length) {
+        setEmpty("[data-stat-formal]", "Belum ada lembaga terdaftar");
+      } else {
+        const counts = new Map();
+        (siswaResult.data || []).forEach((siswa) => {
+          counts.set(siswa.lembaga_id, (counts.get(siswa.lembaga_id) || 0) + 1);
+        });
+        const items = (lembagaResult.data || []).map((lembaga) => ({
+          name: lembaga.nama_lembaga || lembaga.nama || "Lembaga",
+          count: counts.get(lembaga.id) || 0,
+        }));
+        renderList("[data-stat-formal]", items);
+      }
     } catch {
       setEmpty("[data-stat-formal]", "Gagal memuat data");
     }
 
     try {
       const [lembagaResult, siswaResult] = await Promise.all([
-        supabase.from("diniyah_lembaga").select("id, nama_lembaga, status").eq("status", "aktif"),
-        supabase.from("diniyah_siswa").select("id, lembaga_id, status").eq("status", "aktif"),
+        supabase.from("diniyah_lembaga").select("*"),
+        supabase.from("diniyah_siswa").select("*"),
       ]);
       if (lembagaResult.error) throw lembagaResult.error;
       if (siswaResult.error) throw siswaResult.error;
-      const counts = new Map();
-      (siswaResult.data || []).forEach((siswa) => {
-        counts.set(siswa.lembaga_id, (counts.get(siswa.lembaga_id) || 0) + 1);
-      });
-      const items = (lembagaResult.data || []).map((lembaga) => ({
-        name: lembaga.nama_lembaga || "Lembaga",
-        count: counts.get(lembaga.id) || 0,
-      }));
-      renderList("[data-stat-diniyah]", items);
+      if (!(lembagaResult.data || []).length) {
+        setEmpty("[data-stat-diniyah]", "Belum ada lembaga terdaftar");
+      } else {
+        const counts = new Map();
+        (siswaResult.data || []).forEach((siswa) => {
+          counts.set(siswa.lembaga_id, (counts.get(siswa.lembaga_id) || 0) + 1);
+        });
+        const items = (lembagaResult.data || []).map((lembaga) => ({
+          name: lembaga.nama_lembaga || lembaga.nama || "Lembaga",
+          count: counts.get(lembaga.id) || 0,
+        }));
+        renderList("[data-stat-diniyah]", items);
+      }
     } catch {
       setEmpty("[data-stat-diniyah]", "Gagal memuat data");
     }
@@ -351,7 +361,13 @@
     event.currentTarget.setAttribute("aria-label", showPassword ? "Sembunyikan password" : "Tampilkan password");
   });
 
-  if (authPage === "guest") loadLoginStatistics();
+  if (authPage === "guest") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", loadLoginStatistics);
+    } else {
+      loadLoginStatistics();
+    }
+  }
 
   loginForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
